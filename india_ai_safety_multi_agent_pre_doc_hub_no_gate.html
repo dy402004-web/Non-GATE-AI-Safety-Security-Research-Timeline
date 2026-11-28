@@ -1,0 +1,2713 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India AI Safety & Multi-Agent Pre-Doc Hub (No GATE)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: {
+              850: '#151f32',
+              925: '#0b1120',
+              950: '#070b14',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar and smooth animations */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #070b14;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle grid background texture */
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    /* Tab fade transition */
+    .tab-panel {
+      animation: fadeSlideIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Gantt Grid System */
+    .gantt-grid-container {
+      min-width: 1180px;
+    }
+
+    .gantt-row-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+    }
+
+    @media (max-width: 640px) {
+      .gantt-row-grid {
+        grid-template-columns: 210px 1fr;
+      }
+    }
+
+    .months-14-grid {
+      display: grid;
+      grid-template-columns: repeat(14, minmax(60px, 1fr));
+    }
+
+    .gantt-bar {
+      grid-row: 1;
+      z-index: 2;
+      margin: 0 3px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-width: 1px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .gantt-bar:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.18);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      z-index: 6;
+    }
+
+    /* Drawer slide-over transition */
+    .drawer-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Glass card helper */
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+    }
+  </style>
+</head>
+<body class="bg-grid-pattern min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Top Header & Telemetry Bar -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md">
+    <div class="max-w-[1480px] mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Brand & Title -->
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500/20 via-indigo-500/20 to-emerald-500/20 border border-sky-400/30 flex items-center justify-center shrink-0 shadow-lg shadow-sky-500/10">
+            <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
+                India AI Safety &amp; Multi-Agent Pre-Doc Hub
+              </h1>
+              <span class="px-2 py-0.5 text-[11px] font-mono font-semibold uppercase tracking-wider rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                No GATE • B.Tech Track
+              </span>
+            </div>
+            <p class="text-xs text-slate-400 mt-0.5">
+              21 Indian Universities, Autonomous Institutes &amp; Corporate Research Labs • Cycle: Nov 2026 – Dec 2027
+            </p>
+          </div>
+        </div>
+
+        <!-- Live Telemetry KPIs -->
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 text-xs" id="headerTelemetry">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Primary 4-Tab Navigation Bar -->
+      <nav class="flex items-center gap-1.5 mt-3.5 overflow-x-auto pb-1 no-scrollbar" aria-label="Main Navigation">
+        <button data-tab="timeline" class="nav-tab-btn group flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-sky-500/15 text-sky-300 border border-sky-500/40 shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+          </svg>
+          <span>1. Gantt Timeline</span>
+        </button>
+
+        <button data-tab="matrix" class="nav-tab-btn group flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-400 hover:text-slate-200 hover:bg-slate-800/70 border border-transparent">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+          </svg>
+          <span>2. Master Matrix &amp; Compare</span>
+          <span id="navCompareBadge" class="hidden px-1.5 py-0.2 text-[10px] font-mono rounded bg-indigo-500/30 text-indigo-200 border border-indigo-400/40">0/3</span>
+        </button>
+
+        <button data-tab="tracker" class="nav-tab-btn group flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-400 hover:text-slate-200 hover:bg-slate-800/70 border border-transparent">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>3. My Tracker &amp; Checklist</span>
+          <span id="navTrackerBadge" class="px-1.5 py-0.2 text-[10px] font-mono rounded bg-slate-800 text-slate-300 border border-slate-700">0</span>
+        </button>
+
+        <button data-tab="generator" class="nav-tab-btn group flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-400 hover:text-slate-200 hover:bg-slate-800/70 border border-transparent">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+          </svg>
+          <span>4. PI Email &amp; SoP Generator</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace Container -->
+  <main class="flex-1 max-w-[1480px] w-full mx-auto px-4 sm:px-6 py-5">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: INTERACTIVE GANTT TIMELINE                                     -->
+    <!-- ===================================================================== -->
+    <section id="tab-timeline" class="tab-panel space-y-4">
+      <!-- Multi-Filter Toolbar -->
+      <div class="glass-card rounded-xl p-4 shadow-xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+          <!-- Category Filter -->
+          <div class="lg:col-span-3">
+            <label for="tlCategory" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">Institution Category</label>
+            <select id="tlCategory" class="w-full bg-slate-950 border border-slate-700/80 rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-sky-500">
+              <option value="All">All Institutions (21)</option>
+              <option value="Corporate Labs">Corporate Labs (5)</option>
+              <option value="IITs & IISc">IITs &amp; IISc (10)</option>
+              <option value="IIITs & Research Institutes">IIITs &amp; Research Institutes (4)</option>
+              <option value="Private & Independent Hubs">Private &amp; Independent Hubs (2)</option>
+            </select>
+          </div>
+
+          <!-- Cycle Type Filter -->
+          <div class="lg:col-span-2">
+            <label for="tlCycle" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">Cycle Type</label>
+            <select id="tlCycle" class="w-full bg-slate-950 border border-slate-700/80 rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-sky-500">
+              <option value="All">All Cycles</option>
+              <option value="Fixed Cohort Window">Fixed Cohort Window</option>
+              <option value="Monthly Cutoff">Monthly Cutoff (20th)</option>
+              <option value="Year-Round Rolling">Year-Round Rolling</option>
+            </select>
+          </div>
+
+          <!-- LoR Filter -->
+          <div class="lg:col-span-2">
+            <label for="tlLor" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">LoR Requirement</label>
+            <select id="tlLor" class="w-full bg-slate-950 border border-slate-700/80 rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-sky-500">
+              <option value="All">All LoR Policies</option>
+              <option value="No">No LoRs Required (16)</option>
+              <option value="Contacts">Referee Contacts Only (4)</option>
+              <option value="Yes">Mandatory LoRs Upfront (1)</option>
+            </select>
+          </div>
+
+          <!-- Live Search -->
+          <div class="lg:col-span-3">
+            <label for="tlSearch" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">Search Lab, Faculty, or Topic</label>
+            <div class="relative">
+              <input type="text" id="tlSearch" placeholder="e.g., Milind Tambe, red-teaming, verification..." class="w-full bg-slate-950 border border-slate-700/80 rounded-lg pl-8 pr-3 py-2 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+              <svg class="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Quick Open Now Toggle + Reset -->
+          <div class="lg:col-span-2 flex items-center gap-2">
+            <button id="tlOpenNowBtn" type="button" class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 hover:border-emerald-500/50 transition-all">
+              <span id="tlOpenNowDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+              <span>Open Now</span>
+            </button>
+            <button id="tlResetBtn" type="button" title="Reset Filters" class="px-2.5 py-2 rounded-lg text-xs font-medium border border-slate-700 bg-slate-900 text-slate-400 hover:text-white hover:border-slate-500 transition-all">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Legend & Interaction Tip -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-3.5 pt-3 border-t border-slate-800/80 text-xs text-slate-400">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500/30 border border-emerald-400"></span> Primary Application Window</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-500/30 border border-amber-400"></span> Interview / Selection</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-purple-500/30 border border-purple-400"></span> Monthly Cutoff (20th)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sky-500/25 border border-sky-400"></span> Year-Round Rolling / PI Outreach</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-pink-500/30 border border-pink-400"></span> Target Joining</span>
+          </div>
+          <div class="text-[11px] font-mono text-sky-400/90">
+            Click any row or bar to open Full Dossier &amp; Outreach Drawer →
+          </div>
+        </div>
+      </div>
+
+      <!-- Gantt Timeline Chart Table -->
+      <div class="glass-card rounded-xl overflow-hidden shadow-2xl">
+        <div class="overflow-x-auto relative" id="ganttScrollArea">
+          <div class="gantt-grid-container">
+            <!-- Header Row -->
+            <div class="gantt-row-grid bg-slate-950/95 border-b border-slate-800 sticky top-0 z-20 text-[11px] font-mono uppercase tracking-wider text-slate-400">
+              <div class="px-4 py-3 border-r border-slate-800 sticky left-0 bg-slate-950 z-30 flex items-center justify-between">
+                <span>Institution / Lab &amp; Role</span>
+                <span id="tlShownCount" class="text-sky-400 font-semibold">21/21</span>
+              </div>
+              <div class="months-14-grid" id="ganttMonthsHeader">
+                <!-- 14 months rendered via JS -->
+              </div>
+            </div>
+
+            <!-- Body Rows -->
+            <div id="ganttBody" class="divide-y divide-slate-800/70">
+              <!-- Rows rendered via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: MASTER COMPARISON MATRIX & SIDE-BY-SIDE COMPARE                -->
+    <!-- ===================================================================== -->
+    <section id="tab-matrix" class="tab-panel hidden space-y-4">
+      <!-- Controls Bar -->
+      <div class="glass-card rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5 flex-1">
+          <div class="relative flex-1 min-w-[220px] max-w-md">
+            <input type="text" id="mxSearch" placeholder="Search institutions, PIs, conferences, projects..." class="w-full bg-slate-950 border border-slate-700/80 rounded-lg pl-8 pr-3 py-2 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+            <svg class="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+          </div>
+
+          <select id="mxCategory" class="bg-slate-950 border border-slate-700/80 rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-sky-500">
+            <option value="All">All Categories</option>
+            <option value="Corporate Labs">Corporate Labs</option>
+            <option value="IITs & IISc">IITs &amp; IISc</option>
+            <option value="IIITs & Research Institutes">IIITs &amp; Research Institutes</option>
+            <option value="Private & Independent Hubs">Private &amp; Independent Hubs</option>
+          </select>
+
+          <select id="mxSort" class="bg-slate-950 border border-slate-700/80 rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-sky-500">
+            <option value="default">Sort: Featured Order</option>
+            <option value="conf">Sort: Top Conference Odds</option>
+            <option value="comp">Sort: Highest Stipend / Salary</option>
+            <option value="lor">Sort: Zero LoRs First</option>
+            <option value="name">Sort: Institution Name (A–Z)</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-2 self-end md:self-auto">
+          <div class="inline-flex rounded-lg bg-slate-950 p-1 border border-slate-800">
+            <button id="mxViewTableBtn" type="button" class="px-3 py-1 rounded-md text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30">Matrix Table</button>
+            <button id="mxViewCardsBtn" type="button" class="px-3 py-1 rounded-md text-xs font-semibold text-slate-400 hover:text-white">Cards Grid</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Matrix Table View -->
+      <div id="mxTableContainer" class="glass-card rounded-xl overflow-hidden shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[1050px]">
+            <thead>
+              <tr class="bg-slate-950/90 border-b border-slate-800 text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                <th class="py-3 px-3 w-12 text-center">Cmp</th>
+                <th class="py-3 px-4">Institution &amp; Role</th>
+                <th class="py-3 px-4">Active Faculty &amp; Research Projects</th>
+                <th class="py-3 px-4 w-52">Deadlines &amp; Cycle</th>
+                <th class="py-3 px-4 w-44">Conf. &amp; 1st-Author</th>
+                <th class="py-3 px-4 w-44">LoR Rule &amp; Strength</th>
+                <th class="py-3 px-4 w-28 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="mxTableBody" class="divide-y divide-slate-800/70 text-xs">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Matrix Cards View -->
+      <div id="mxCardsContainer" class="hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: MY APPLICATION TRACKER & PRE-DOC READINESS CHECKLIST           -->
+    <!-- ===================================================================== -->
+    <section id="tab-tracker" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Column (5 cols): 7-Step Pre-Doc Readiness Checklist -->
+        <div class="xl:col-span-5 glass-card rounded-xl p-5 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold text-white flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                7-Step Pre-Doc Application Checklist
+              </h2>
+              <p class="text-xs text-slate-400 mt-0.5">AI Safety &amp; Multi-Agent Systems readiness tracker (saved locally)</p>
+            </div>
+            <button id="resetChecklistBtn" type="button" class="text-[11px] font-mono text-slate-400 hover:text-rose-400 px-2 py-1 rounded border border-slate-800 hover:border-rose-500/40 transition-colors">
+              Reset
+            </button>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="bg-slate-950/90 border border-slate-800 rounded-lg p-3.5">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="font-semibold text-slate-300" id="checklistProgressLabel">0 of 7 Steps Completed</span>
+              <span class="font-mono font-bold text-emerald-400" id="checklistProgressPct">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+              <div id="checklistProgressBar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap gap-1.5" id="checklistCatPills">
+            <!-- Rendered via JS -->
+          </div>
+
+          <!-- Checklist Items -->
+          <div class="space-y-2.5" id="checklistItemsList">
+            <!-- Rendered via JS -->
+          </div>
+
+          <!-- Quick Strategic Reminders Card -->
+          <div class="bg-amber-500/10 border border-amber-500/30 rounded-lg p-3.5 text-xs text-amber-200/90 space-y-1.5">
+            <div class="font-bold text-amber-300 flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+              </svg>
+              <span>Interview Ownership &amp; LoR Safeguards</span>
+            </div>
+            <p class="leading-relaxed text-[11px] text-amber-100/80">
+              1) Ask the PI directly in the final round if you will own an independent first-author research question.<br/>
+              2) Confirm minimum tenure (typically 9–12 months) required for a strong PhD recommendation letter.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column (7 cols): Personal Application Pipeline Board -->
+        <div class="xl:col-span-7 glass-card rounded-xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold text-white flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                My Personal Application Pipeline
+              </h2>
+              <p class="text-xs text-slate-400 mt-0.5">Track bookmarked labs, shift stages, and keep PI outreach notes</p>
+            </div>
+
+            <!-- Quick Add Dropdown -->
+            <div class="flex items-center gap-2">
+              <select id="trackerAddSelect" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 max-w-[220px] focus:outline-none focus:border-sky-500">
+                <option value="">+ Bookmark a Lab...</option>
+              </select>
+              <button id="trackerAddBtn" type="button" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition-colors">
+                Add
+              </button>
+            </div>
+          </div>
+
+          <!-- Stage Filter Tabs -->
+          <div class="flex flex-wrap gap-1.5 pb-2 border-b border-slate-800" id="pipelineStageTabs">
+            <!-- Rendered via JS -->
+          </div>
+
+          <!-- Bookmarked Cards List -->
+          <div id="pipelineCardsContainer" class="space-y-3">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: PI COLD EMAIL & SOP PITCH GENERATOR                            -->
+    <!-- ===================================================================== -->
+    <section id="tab-generator" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Form: Candidate & Target Lab Inputs -->
+        <div class="lg:col-span-5 glass-card rounded-xl p-5 space-y-4">
+          <div>
+            <h2 class="text-base font-bold text-white">Outreach &amp; SoP Customizer</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Auto-populates active faculty, grants, and focus areas for any of the 21 programs</p>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label for="genInstitution" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">Target Institution / Lab</label>
+              <select id="genInstitution" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-500">
+                <!-- Populated via JS -->
+              </select>
+            </div>
+
+            <div>
+              <label for="genTargetPi" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">Target PI / Research Group (Auto-filled, Editable)</label>
+              <input type="text" id="genTargetPi" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-sky-500" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="genUserName" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">Your Full Name</label>
+                <input type="text" id="genUserName" placeholder="Aarav Sharma" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-sky-500" />
+              </div>
+              <div>
+                <label for="genUserCollege" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">B.Tech Institute &amp; Grad Year</label>
+                <input type="text" id="genUserCollege" placeholder="NIT Trichy, B.Tech CSE (2026)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-sky-500" />
+              </div>
+            </div>
+
+            <div>
+              <label for="genUserProject" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">Your Strongest AI Safety / Multi-Agent Project or Paper</label>
+              <textarea id="genUserProject" rows="3" placeholder="e.g., Built an open-source multi-agent red-teaming harness evaluating cascading tool-use jailbreaks across open-weight LLMs (GitHub + workshop preprint)." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-sky-500"></textarea>
+            </div>
+
+            <div>
+              <label for="genUserSkills" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">Core Technical Stack</label>
+              <input type="text" id="genUserSkills" placeholder="PyTorch, vLLM, Inspect AI / AutoGen, Mechanistic Interpretability, Formal Verification" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-sky-500" />
+            </div>
+          </div>
+
+          <!-- Selected Lab Quick Intel Box -->
+          <div id="genLabIntel" class="bg-slate-950/90 border border-slate-800 rounded-lg p-3.5 text-xs space-y-1.5">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Right Output: Live Templates with Copy -->
+        <div class="lg:col-span-7 glass-card rounded-xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div class="flex flex-wrap gap-1.5" id="genTemplateTabs">
+              <button type="button" data-tpl="coldEmail" class="gen-tpl-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/40">
+                1. 150-Word PI Cold Email
+              </button>
+              <button type="button" data-tpl="referral" class="gen-tpl-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white border border-transparent">
+                2. Corporate Referral / Recruiter Note
+              </button>
+              <button type="button" data-tpl="sop" class="gen-tpl-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white border border-transparent">
+                3. 500-Word SoP / Proposal
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span id="genWordCount" class="text-[11px] font-mono px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-300">0 words</span>
+              <button id="genCopyBtn" type="button" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-colors shadow-lg shadow-emerald-500/20">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                </svg>
+                <span>Copy Text</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Subject Line Box (for emails) -->
+          <div id="genSubjectWrapper" class="bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div class="text-xs truncate">
+              <span class="font-mono text-slate-500 mr-2">SUBJECT:</span>
+              <span id="genSubjectText" class="text-sky-300 font-medium"></span>
+            </div>
+            <button id="genCopySubjectBtn" type="button" class="text-[11px] font-mono text-slate-400 hover:text-white px-2 py-0.5 rounded border border-slate-700 shrink-0">
+              Copy Subject
+            </button>
+          </div>
+
+          <!-- Generated Body Textarea -->
+          <div>
+            <textarea id="genOutputArea" rows="16" class="w-full bg-slate-950/95 border border-slate-800 rounded-xl p-4 font-mono text-xs sm:text-[13px] leading-relaxed text-slate-200 focus:outline-none focus:border-sky-500"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Comparison Tray (Appears when 1+ labs selected in Matrix) -->
+  <div id="compareTray" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 hidden w-[95%] max-w-3xl bg-slate-900/95 backdrop-blur-md border border-indigo-500/50 rounded-2xl px-4 py-3 shadow-2xl shadow-indigo-950/80">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-2 flex-wrap" id="compareTrayChips">
+        <!-- Chips rendered via JS -->
+      </div>
+      <div class="flex items-center gap-2 self-end sm:self-auto shrink-0">
+        <button id="clearCompareBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs text-slate-400 hover:text-white border border-slate-700">
+          Clear
+        </button>
+        <button id="openCompareModalBtn" type="button" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-indigo-500 hover:bg-indigo-400 text-white shadow-lg shadow-indigo-500/30 transition-all">
+          Compare Side-by-Side
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- SLIDE-OVER DETAIL DRAWER                                                -->
+  <!-- ======================================================================= -->
+  <div id="detailDrawer" class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog">
+    <div id="drawerBackdrop" class="drawer-backdrop fixed inset-0 bg-slate-950/80 backdrop-blur-sm opacity-0"></div>
+    <div id="drawerPanel" class="drawer-panel fixed inset-y-0 right-0 w-full max-w-2xl bg-slate-900 border-l border-slate-800 shadow-2xl translate-x-full flex flex-col">
+      <!-- Drawer Header -->
+      <div class="px-6 py-4 border-b border-slate-800 bg-slate-950/90 flex items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1" id="drawerBadges"></div>
+          <h2 id="drawerTitle" class="text-lg sm:text-xl font-extrabold text-white"></h2>
+          <p id="drawerSubtitle" class="text-xs sm:text-sm text-sky-400 font-medium mt-0.5"></p>
+        </div>
+        <button id="closeDrawerBtn" type="button" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div id="drawerContent" class="flex-1 overflow-y-auto p-6 space-y-5 text-sm">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Drawer Footer Actions -->
+      <div class="px-6 py-4 border-t border-slate-800 bg-slate-950/90 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="drawerBookmarkBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5">
+            <!-- Dynamic text -->
+          </button>
+          <button id="drawerCompareBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 hover:border-indigo-400 transition-colors">
+            + Compare
+          </button>
+        </div>
+        <button id="drawerGenerateEmailBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 transition-colors flex items-center gap-1.5">
+          <span>Generate PI Outreach / SoP</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- SIDE-BY-SIDE COMPARISON MODAL                                           -->
+  <!-- ======================================================================= -->
+  <div id="compareModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" aria-modal="true" role="dialog">
+    <div id="compareModalBackdrop" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-6xl max-h-[90vh] bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-6 py-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-white">Side-by-Side Pre-Doc Lab Comparison</h3>
+          <p class="text-xs text-slate-400">Comparing deadlines, stipends, active faculty projects, publication odds, and LoR rules</p>
+        </div>
+        <button id="closeCompareModalBtn" type="button" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="flex-1 overflow-auto p-6" id="compareModalBody">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Hover Tooltip for Gantt Bars -->
+  <div id="ganttTooltip" class="fixed z-50 pointer-events-none hidden max-w-xs bg-slate-950/95 border border-sky-500/40 rounded-lg px-3 py-2 shadow-xl text-xs text-slate-200"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-200 translate-y-2 opacity-0">
+    <div class="bg-slate-900 border border-emerald-500/40 text-emerald-200 px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 text-xs font-semibold">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toastMsg">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- APPLICATION DATA & INTERACTIVE LOGIC                                    -->
+  <!-- ======================================================================= -->
+  <script>
+    // 14-Month Timeline Axis (Nov 2026 = index 0 [Current], Dec 2027 = index 13)
+    const MONTHS = [
+      "Nov '26", "Dec '26", "Jan '27", "Feb '27", "Mar '27", "Apr '27",
+      "May '27", "Jun '27", "Jul '27", "Aug '27", "Sep '27", "Oct '27",
+      "Nov '27", "Dec '27"
+    ];
+
+    // Complete 21 Non-GATE Indian Pre-Doc & Research Associate Institutions
+    const PROGRAMS = [
+      {
+        id: "google-deepmind-india",
+        institution: "Google DeepMind / Google Research India",
+        shortName: "Google DeepMind / Research",
+        location: "Bengaluru",
+        role: "Pre-Doctoral Researcher (24-mo fixed-term)",
+        category: "Corporate Labs",
+        cycleType: "Fixed Cohort Window",
+        openNow: true,
+        stipend: "~₹24–26 LPA + Google benefits",
+        stipendValue: 208000,
+        openingDate: "Late November 2026 (Student Researcher 2027 currently active)",
+        earlyDeadline: "Dec 4–13, 2026 (Student Researcher 2027 rolling cutoff)",
+        finalDeadline: "Mid-December (~Dec 15–18) for Graduate Pre-Doc; Interviews Jan–Mar; Join Jul",
+        deadlineSummary: "Late Nov – Mid Dec (Student Researcher closes Dec 4–13, 2026)",
+        lorStatus: "No",
+        lorLabel: "No LoRs Upfront",
+        lorDetail: "Zero LoRs needed to apply. Mandatory single consolidated PDF (Academic CV + max 500-word SoP) + English B.Tech transcript.",
+        facultyProjects: "Milind Tambe (Multi-agent coordination & game-theoretic resource allocation), Prateek Jain (ML foundations & robustness), Partha Talukdar, Aravindan Raghuveer, Pradeep Shenoy (LLM reasoning, safety & evaluations).",
+        defaultPi: "Dr. Milind Tambe / Dr. Prateek Jain (Google DeepMind / Research India)",
+        conferenceChance: "Extremely High",
+        conferenceScore: 4,
+        targetVenues: "NeurIPS, ICML, ICLR, ACL, AAAI",
+        firstAuthorSupport: "Extremely High — 24-month bridge explicitly structured for 2–4 first/co-first-author top-tier publications with enterprise TPU/GPU clusters.",
+        lorStrength: "Exceptional",
+        lorTrackRecord: "Exceptional — LoRs from Google DeepMind & Google Research scientists carry top weight at US and European PhD admissions committees.",
+        outreachType: "corporate",
+        portalHint: "Google Careers Portal • Upload 1 Consolidated PDF (CV + ≤500w SoP)",
+        windows: [
+          { start: 0, end: 1, type: "primary", label: "Apply (Late Nov–Mid Dec)" },
+          { start: 2, end: 4, type: "interview", label: "Interviews (Jan–Mar)" },
+          { start: 8, end: 8, type: "join", label: "Join" }
+        ]
+      },
+      {
+        id: "msr-india",
+        institution: "Microsoft Research India",
+        shortName: "MSR India",
+        location: "Bengaluru",
+        role: "Research Fellow (2-yr Pre-Doc)",
+        category: "Corporate Labs",
+        cycleType: "Fixed Cohort Window",
+        openNow: false,
+        stipend: "Salaried 2-year Research Fellow (~₹20–24 LPA)",
+        stipendValue: 185000,
+        openingDate: "Early January (~Jan 7, 2027)",
+        earlyDeadline: "None (submit early so referees have time to upload letters)",
+        finalDeadline: "~February 15, 2027 • Interviews Mar–May • Join July 2027",
+        deadlineSummary: "Opens ~Jan 7 • Closes ~Feb 15, 2027 • Interviews Mar–May",
+        lorStatus: "Yes",
+        lorLabel: "Mandatory 2–3 LoRs",
+        lorDetail: "Strict upfront requirement: 2–3 LoRs uploaded directly by referees via MSR's automated portal link before the February deadline.",
+        facultyProjects: "MSR India Researchers — Foundation model safety, automated red-teaming, multi-agent coordination, confidential computing & privacy, societal AI safety.",
+        defaultPi: "Microsoft Research India — AI Safety & Multi-Agent Systems Group",
+        conferenceChance: "Extremely High",
+        conferenceScore: 4,
+        targetVenues: "NeurIPS, ICML, ICLR, ACL, IEEE S&P",
+        firstAuthorSupport: "Extremely High — Dedicated 2-year Pre-Doc fellowship where RFs regularly graduate with 2–4 first-author papers.",
+        lorStrength: "Exceptional",
+        lorTrackRecord: "Exceptional — Premier Indian PhD springboard with dedicated researcher mentorship and high-impact PhD LoRs.",
+        outreachType: "corporate",
+        portalHint: "MSR Careers + MS Application Form (Line up 2–3 referees by Dec 2026)",
+        windows: [
+          { start: 2, end: 3, type: "primary", label: "Apply (Jan 7 – Feb 15)" },
+          { start: 4, end: 6, type: "interview", label: "Interviews (Mar–May)" },
+          { start: 8, end: 8, type: "join", label: "Join" }
+        ]
+      },
+      {
+        id: "adobe-research-india",
+        institution: "Adobe Research India",
+        shortName: "Adobe Research",
+        location: "Bengaluru",
+        role: "Research Associate (RA-I → RA-II)",
+        category: "Corporate Labs",
+        cycleType: "Fixed Cohort Window",
+        openNow: true,
+        stipend: "~₹18–24 LPA",
+        stipendValue: 175000,
+        openingDate: "September – December (Primary wave) + Rolling referrals",
+        earlyDeadline: "Apply early in Sep–Dec wave before team slots fill",
+        finalDeadline: "Dec 2026 for primary wave; rolling referral reviews Jan–Aug",
+        deadlineSummary: "Primary wave Sep–Dec + rolling referrals",
+        lorStatus: "No",
+        lorLabel: "No LoRs Required",
+        lorDetail: "No LoRs needed. Evaluated via CV, coding/ML screening, and 2–3 deep research interviews (no external AI tools allowed in live interviews).",
+        facultyProjects: "Dr. Balaji Vasan Srinivasan, Dr. Apoorv Saxena, Aparna Garimella, Koustava Goswami — Agentic-DRS multi-agent creative workflows, LLM faithfulness & activation steering (ContextFocus), brand-safe GenAI.",
+        defaultPi: "Dr. Balaji Vasan Srinivasan / Dr. Apoorv Saxena (Adobe Research Bengaluru)",
+        conferenceChance: "Very High",
+        conferenceScore: 3,
+        targetVenues: "ACL, EMNLP, NeurIPS, CVPR, AAAI",
+        firstAuthorSupport: "Very High — RAs routinely publish first-author main-conference papers alongside US patent filings.",
+        lorStrength: "Very Strong",
+        lorTrackRecord: "Very Strong — Research Scientist LoRs plus frequent academic co-advising with IISc, IIIT-H, and IIT faculty.",
+        outreachType: "corporate",
+        portalHint: "research.adobe.com/careers/bangalore + LinkedIn RA Referral",
+        windows: [
+          { start: 0, end: 1, type: "primary", label: "Primary Wave (Sep–Dec)" },
+          { start: 2, end: 9, type: "rolling", label: "Rolling Referral & Team Hiring" },
+          { start: 10, end: 13, type: "primary", label: "Fall Wave (Sep–Dec)" }
+        ]
+      },
+      {
+        id: "ibm-research-india",
+        institution: "IBM Research India",
+        shortName: "IBM Research",
+        location: "Bengaluru & Gurugram",
+        role: "Research Engineer / Research Software Engineer",
+        category: "Corporate Labs",
+        cycleType: "Year-Round Rolling",
+        openNow: true,
+        stipend: "~₹15.5–22+ LPA + patent bonuses",
+        stipendValue: 155000,
+        openingDate: "Year-round rolling + Q4–Q1 graduate hiring drive",
+        earlyDeadline: "None (PI/team-driven rolling screening)",
+        finalDeadline: "Rolling until team positions fill",
+        deadlineSummary: "Q4–Q1 graduate drive + year-round rolling",
+        lorStatus: "No",
+        lorLabel: "No LoRs Required",
+        lorDetail: "No LoRs required. Apply on IBM Careers portal and message aligned Research Staff Members directly.",
+        facultyProjects: "Dr. Sankarshan Damle (Trustworthy AI, adversarial robustness & multi-agent mechanism design), Krishnasuri Narayanam (delegated autonomy & state-based multi-agent execution monitoring), Dr. Sikhar Patranabis (post-quantum cryptography).",
+        defaultPi: "Dr. Sankarshan Damle / Dr. Sikhar Patranabis (IBM Research Bengaluru)",
+        conferenceChance: "High",
+        conferenceScore: 2,
+        targetVenues: "NeurIPS, ICLR, ACL, AAAI, USENIX Security, IEEE S&P",
+        firstAuthorSupport: "High — Strongest when joining publication-active groups; combines top-venue papers, open-source guardrails (ART), and patents.",
+        lorStrength: "Strong",
+        lorTrackRecord: "Strong — IBM Research Staff Member LoRs carry solid weight for trustworthy AI, verification, and security PhDs.",
+        outreachType: "corporate",
+        portalHint: "research.ibm.com/labs/india + Direct Scientist Outreach",
+        windows: [
+          { start: 0, end: 4, type: "primary", label: "Q4/Q1 Graduate Drive" },
+          { start: 5, end: 13, type: "rolling", label: "Year-Round Rolling Portal" }
+        ]
+      },
+      {
+        id: "tcs-research",
+        institution: "TCS Research",
+        shortName: "TCS Research",
+        location: "Delhi, Pune, Bengaluru & Kolkata",
+        role: "Pre-Doctoral Researcher (24-mo salaried track)",
+        category: "Corporate Labs",
+        cycleType: "Year-Round Rolling",
+        openNow: true,
+        stipend: "Salaried 24-month Pre-Doc track",
+        stipendValue: 110000,
+        openingDate: "Bi-annual drives & continuous rolling intake",
+        earlyDeadline: "None",
+        finalDeadline: "Rolling across Q4–Q2 and H2 cycles",
+        deadlineSummary: "Bi-annual & rolling drives across 4 research hubs",
+        lorStatus: "No",
+        lorLabel: "No LoRs Required",
+        lorDetail: "No LoRs required upfront.",
+        facultyProjects: "Cyber Security & Privacy Research Group and AI & Decision Sciences Lab — Neural network verification, federated privacy, multi-agent reinforcement learning.",
+        defaultPi: "Cyber Security & Privacy / AI & Decision Sciences Lab (TCS Research)",
+        conferenceChance: "Moderate-High",
+        conferenceScore: 1,
+        targetVenues: "AAAI, IJCAI, AAMAS, ESORICS, NeurIPS Workshops",
+        firstAuthorSupport: "Moderate-High — Structured 2-year Pre-Doc bridge designed for PhD preparation with conference travel funding.",
+        lorStrength: "Moderate-Strong",
+        lorTrackRecord: "Moderate-Strong — Dedicated senior scientist mentorship and co-authored venue publications.",
+        outreachType: "corporate",
+        portalHint: "tcs.com/careers/research",
+        windows: [
+          { start: 0, end: 7, type: "rolling", label: "H1 Bi-Annual & Rolling Intake" },
+          { start: 8, end: 13, type: "rolling", label: "H2 Bi-Annual & Rolling Intake" }
+        ]
+      },
+      {
+        id: "iitm-rbcdsai-cerai",
+        institution: "IIT Madras (RBCDSAI & CeRAI)",
+        shortName: "IIT Madras (RBCDSAI/CeRAI)",
+        location: "Chennai",
+        role: "Post-Baccalaureate Fellow / Project Associate",
+        category: "IITs & IISc",
+        cycleType: "Monthly Cutoff",
+        openNow: true,
+        stipend: "₹40k–₹60k/mo + conference travel",
+        stipendValue: 50000,
+        openingDate: "Monthly rolling cycle (open year-round)",
+        earlyDeadline: "Earlier months have wider PI slot availability",
+        finalDeadline: "20th of every month (interviews in 1st week of following month)",
+        deadlineSummary: "20th of every month → Interviews 1st week next month",
+        lorStatus: "Contacts",
+        lorLabel: "Referee Contacts Only",
+        lorDetail: "No letters uploaded upfront; list referee contacts, 300–500 word research proposal, and up to 3 preferred faculty PIs.",
+        facultyProjects: "Prof. Balaraman Ravindran (Head, CeRAI & WSAI — Multi-Agent RL, Safe & Responsible AI), Prof. Arun Rajkumar, Dr. Gokul S Krishnan, CeRAI Agent Governance group (Governing AI agents, cascading risks & guardrails).",
+        defaultPi: "Prof. Balaraman Ravindran / CeRAI Agent Governance Group (IIT Madras)",
+        conferenceChance: "High",
+        conferenceScore: 2,
+        targetVenues: "NeurIPS, ICML, ICLR, AAMAS, ACM FAccT",
+        firstAuthorSupport: "High — Fellows are treated as junior PhDs and strongly encouraged to lead first-author papers.",
+        lorStrength: "Very Strong",
+        lorTrackRecord: "Very Strong — Dedicated 1–2 year advising; shortlisting 3 preferred faculty ensures targeted mentorship.",
+        outreachType: "academic",
+        portalHint: "RBCDSAI Post-Bacc Portal (Apply before 20th of any month)",
+        windows: [
+          { start: 0, end: 13, type: "monthly", label: "Monthly Cutoff: 20th Every Month → Interviews 1st Wk Next Mo" }
+        ]
+      },
+      {
+        id: "iitd-scai-lcs2",
+        institution: "IIT Delhi (ScAI & LCS2)",
+        shortName: "IIT Delhi (ScAI / LCS2)",
+        location: "New Delhi",
+        role: "Project Associate-I / Pre-Doc RA",
+        category: "IITs & IISc",
+        cycleType: "Year-Round Rolling",
+        openNow: true,
+        stipend: "₹31k–₹50k+/mo",
+        stipendValue: 45000,
+        openingDate: "Rolling (Immediate openings post-Nov 2026 Google grant)",
+        earlyDeadline: "Apply within 1–2 weeks of grant announcements via direct PI email",
+        finalDeadline: "2–4 weeks per IRD posting",
+        deadlineSummary: "Immediate post-Nov 2026 Google grant hiring + rolling IRD calls",
+        lorStatus: "No",
+        lorLabel: "No LoRs Required",
+        lorDetail: "Zero LoRs needed upfront. Send 150-word cold email to PI + apply on IITD IRD portal with CV & B.Tech transcripts.",
+        facultyProjects: "Prof. Tanmoy Chakraborty (Google Research Grant awarded Nov 2026 on Safety, Security & Interpretable Defence of Multi-Agent AI Systems with Google Safeworks), Prof. Mausam (neuro-symbolic & safe planning), Prof. Chetan Arora (AI cybersecurity).",
+        defaultPi: "Prof. Tanmoy Chakraborty (LCS2 / ScAI, IIT Delhi)",
+        conferenceChance: "Very High",
+        conferenceScore: 3,
+        targetVenues: "NeurIPS, ICLR, ACL, AAAI",
+        firstAuthorSupport: "Very High — Pre-docs leading core experiments and multi-agent defences routinely earn first or co-first authorship.",
+        lorStrength: "Strong",
+        lorTrackRecord: "Strong — Direct PI mentorship plus visibility with industry collaborators (Google Safeworks) yields high-impact PhD LoRs.",
+        outreachType: "academic",
+        portalHint: "Direct Cold Email to PI + IIT Delhi IRD Project Portal",
+        windows: [
+          { start: 0, end: 2, type: "primary", label: "Immediate Post-Grant Hiring" },
+          { start: 3, end: 13, type: "rolling", label: "Rolling IRD Postings & PI Outreach" }
+        ]
+      },
+      {
+        id: "iisc-csa-rbccps-quest",
+        institution: "IISc Bengaluru (CSA, RBCCPS & QUEST Lab)",
+        shortName: "IISc (CSA / RBCCPS / QUEST)",
+        location: "Bengaluru",
+        role: "Pre-Doctoral Researcher / Project Associate-I",
+        category: "IITs & IISc",
+        cycleType: "Year-Round Rolling",
+        openNow: true,
+        stipend: "₹31k–₹55k+/mo",
+        stipendValue: 48000,
+        openingDate: "Rolling lab-specific calls year-round",
+        earlyDeadline: "None (2–3 week window per lab advertisement)",
+        finalDeadline: "2–3 weeks per call (CSA & RBCCPS hire continuously)",
+        deadlineSummary: "Rolling lab calls (2–3 wk windows) & direct PI outreach",
+        lorStatus: "No",
+        lorLabel: "No LoRs Required",
+        lorDetail: "No LoRs required upfront. Note: QUEST Lab includes a 72-hour take-home coding/paper reproduction test.",
+        facultyProjects: "Prof. Vinod Ganapathy (CSA — Cyseck-3.0 Cybersecurity CoE, confidential ML/TEEs, system & AI security), Prof. Pushpak Jagtap (RBCCPS — safe autonomous & multi-agent CPS), QUEST Lab (Full-Stack AI Pre-Doc).",
+        defaultPi: "Prof. Vinod Ganapathy / Prof. Pushpak Jagtap (IISc Bengaluru)",
+        conferenceChance: "Very High",
+        conferenceScore: 3,
+        targetVenues: "ACM CCS, USENIX Security, IEEE S&P, NeurIPS, ICML",
+        firstAuthorSupport: "Very High — First authorship is standard when you own the core theoretical proof or security system build.",
+        lorStrength: "Very Strong",
+        lorTrackRecord: "Very Strong — IISc faculty letters carry top international credibility for US/EU PhD admissions.",
+        outreachType: "academic",
+        portalHint: "Direct Email to IISc Faculty PI + Lab Careers Pages",
+        windows: [
+          { start: 0, end: 13, type: "rolling", label: "Year-Round Lab Calls & Direct PI Outreach (2–3 wk windows)" }
+        ]
+      },
+      {
+        id: "iisc-kiac",
+        institution: "IISc Bengaluru (KIAC — Kotak IISc AI-ML Centre)",
+        shortName: "IISc KIAC Fellowship",
+        location: "Bengaluru",
+        role: "KIAC Pre-Doctoral Fellow",
+        category: "IITs & IISc",
+        cycleType: "Fixed Cohort Window",
+        openNow: false,
+        stipend: "~₹40k/mo (1 yr extendable)",
+        stipendValue: 40000,
+        openingDate: "Periodic Winter/Spring & Monsoon cohort calls",
+        earlyDeadline: "None",
+        finalDeadline: "~2–3 weeks per cohort call via kiac.iisc.ac.in",
+        deadlineSummary: "Periodic Winter/Spring & Monsoon cohort calls",
+        lorStatus: "Contacts",
+        lorLabel: "Referee Contacts Only",
+        lorDetail: "Referee contacts requested; formal letters solicited only after shortlisting.",
+        facultyProjects: "Cross-departmental IISc AI faculty: VISTA Lab / Prof. R. Venkatesh Babu (adversarial robustness & OOD generalization), Prof. Siddharth Barman (algorithmic fairness & multi-agent fair division).",
+        defaultPi: "Prof. R. Venkatesh Babu / Prof. Siddharth Barman (KIAC, IISc)",
+        conferenceChance: "Very High",
+        conferenceScore: 3,
+        targetVenues: "NeurIPS, ICML, ICLR, CVPR, EC",
+        firstAuthorSupport: "Very High — Full-year fellows are expected to lead first-author top-tier conference submissions.",
+        lorStrength: "Very Strong",
+        lorTrackRecord: "Very Strong — Official IISc centre fellowship with direct faculty co-advising.",
+        outreachType: "academic",
+        portalHint: "kiac.iisc.ac.in Cohort Portal",
+        windows: [
+          { start: 2, end: 4, type: "primary", label: "Winter/Spring Cohort" },
+          { start: 8, end: 10, type: "primary", label: "Monsoon Cohort" }
+        ]
+      },
+      {
+        id: "iisc-artpark",
+        institution: "IISc ARTPARK",
+        shortName: "IISc ARTPARK",
+        location: "Bengaluru",
+        role: "AI/ML Engineer (Applied AI Safety & Guardrails Track)",
+        category: "IITs & IISc",
+        cycleType: "Year-Round Rolling",
+        openNow: true,
+        stipend: "Competitive project compensation (~₹45k–₹75k/mo)",
+        stipendValue: 55000,
+        openingDate: "Continuous rolling hiring year-round",
+        earlyDeadline: "None",
+        finalDeadline: "Rolling",
+        deadlineSummary: "Continuous year-round rolling hiring",
+        lorStatus: "No",
+        lorLabel: "No LoRs Required",
+        lorDetail: "No LoRs required. Ideal immediate hands-on bridge while preparing for PhD/Pre-Doc cycles.",
+        facultyProjects: "Applied AI Safety & Evaluation Teams — LLM evaluation harnesses, automated red-teaming, public-interest AI guardrails & open-source safety tooling.",
+        defaultPi: "AI Safety & Evaluation Lead (ARTPARK @ IISc)",
+        conferenceChance: "Moderate-High",
+        conferenceScore: 1,
+        targetVenues: "NeurIPS/ICML Safety Workshops, ACL Demos, Open-Source Benchmarks",
+        firstAuthorSupport: "Moderate-High — Strong open-source benchmark authorship and workshop/system papers.",
+        lorStrength: "Moderate-Strong",
+        lorTrackRecord: "Moderate-Strong — Strongest when paired with IISc faculty collaborators on joint evaluations.",
+        outreachType: "academic",
+        portalHint: "artpark.in/careers",
+        windows: [
+          { start: 0, end: 13, type: "rolling", label: "Continuous Rolling Hiring (Year-Round)" }
+        ]
+      },
+      {
+        id: "iitb-trust-cminds",
+        institution: "IIT Bombay (Trust Lab & C-MInDS)",
+        shortName: "IIT Bombay (Trust Lab)",
+        location: "Mumbai",
+        role: "Trust Lab Research Fellow / Project RA",
+        category: "IITs & IISc",
+        cycleType: "Fixed Cohort Window",
+        openNow: true,
+        stipend: "₹35k–₹55k/mo",
+        stipendValue: 45000,
+        openingDate: "Feb–Apr (Annual Trust Lab cohort) + rolling via IRCC",
+        earlyDeadline: "None",
+        finalDeadline: "~3–4 weeks post-call",
+        deadlineSummary: "Annual Trust Lab cohort Feb–Apr + rolling IRCC calls",
+        lorStatus: "No",
+        lorLabel: "No LoRs Required",
+        lorDetail: "No LoRs required upfront.",
+        facultyProjects: "Prof. Vinay J. Ribeiro & Trust Lab Faculty (Digital trust, adversarial/malware sandboxing, privacy-preserving ML, AI governance), Prof. Shivaram Kalyanakrishnan (Multi-Agent RL), Prof. Ganesh Ramakrishnan (trustworthy LLMs).",
+        defaultPi: "Prof. Vinay J. Ribeiro / Prof. Shivaram Kalyanakrishnan (IIT Bombay)",
+        conferenceChance: "High",
+        conferenceScore: 2,
+        targetVenues: "NeurIPS, ICML, ACM CCS, AAMAS",
+        firstAuthorSupport: "High — First authorship supported when leading experimental design or security benchmarks.",
+        lorStrength: "Strong",
+        lorTrackRecord: "Strong — High institutional prestige; proactive check-ins ensure deep personalized LoRs.",
+        outreachType: "academic",
+        portalHint: "IITB Trust Lab Portal & IRCC Recruitment",
+        windows: [
+          { start: 0, end: 2, type: "rolling", label: "Rolling IRCC" },
+          { start: 3, end: 5, type: "primary", label: "Trust Lab Cohort (Feb–Apr)" },
+          { start: 6, end: 13, type: "rolling", label: "Rolling IRCC Calls" }
+        ]
+      },
+      {
+        id: "iith-drishte",
+        institution: "IIT Hyderabad (Dept. of AI & DRISHTE Lab)",
+        shortName: "IIT Hyderabad (DRISHTE)",
+        location: "Hyderabad",
+        role: "Project Associate-I / Pre-Doc RA",
+        category: "IITs & IISc",
+        cycleType: "Year-Round Rolling",
+        openNow: true,
+        stipend: "₹31k–₹45k/mo",
+        stipendValue: 38000,
+        openingDate: "Rolling on IITH R&D portal & lab page",
+        earlyDeadline: "None",
+        finalDeadline: "2–3 weeks after each advertisement",
+        deadlineSummary: "Rolling R&D portal & DRISHTE Lab calls (2–3 wk windows)",
+        lorStatus: "No",
+        lorLabel: "No LoRs Required",
+        lorDetail: "No LoRs required upfront.",
+        facultyProjects: "Dr. Saurabh Kumar (DRISHTE Lab — AI for Security: LLM agents for offensive/defensive security ops, adversarial ML, automated vulnerability assessment), Prof. Vineeth N Balasubramanian (explainable & trustworthy AI).",
+        defaultPi: "Dr. Saurabh Kumar (DRISHTE Lab, Dept. of AI, IIT Hyderabad)",
+        conferenceChance: "High",
+        conferenceScore: 2,
+        targetVenues: "MSR, ACM CCS, NDSS, AAAI, NeurIPS",
+        firstAuthorSupport: "High — Compact lab groups give B.Tech RAs direct ownership of first-author submissions.",
+        lorStrength: "Strong",
+        lorTrackRecord: "Strong — Close day-to-day PI interaction yields detailed, personalized PhD recommendation letters.",
+        outreachType: "academic",
+        portalHint: "IITH R&D Portal + Direct Email to Dr. Saurabh Kumar",
+        windows: [
+          { start: 0, end: 13, type: "rolling", label: "Rolling R&D Portal & DRISHTE Lab Calls" }
+        ]
+      },
+      {
+        id: "iitk-c3ihub",
+        institution: "IIT Kanpur (C3iHub & CSE)",
+        shortName: "IIT Kanpur (C3iHub)",
+        location: "Kanpur",
+        role: "Project Associate / Research Engineer",
+        category: "IITs & IISc",
+        cycleType: "Year-Round Rolling",
+        openNow: true,
+        stipend: "₹35k–₹50k/mo",
+        stipendValue: 42000,
+        openingDate: "Quarterly / Rolling on C3iHub & DORD portals",
+        earlyDeadline: "None",
+        finalDeadline: "2–3 weeks per posting",
+        deadlineSummary: "Quarterly & rolling calls on C3iHub and DORD portals",
+        lorStatus: "No",
+        lorLabel: "No LoRs Required",
+        lorDetail: "No LoRs required upfront.",
+        facultyProjects: "Prof. Sandeep Shukla & Dr. Anand Handa (C3iHub — AI-enabled threat intelligence, autonomous cyber-defense, cyber-physical security), Prof. Ashutosh Modi (NLP safety & reasoning).",
+        defaultPi: "Prof. Sandeep Shukla / Prof. Ashutosh Modi (IIT Kanpur)",
+        conferenceChance: "Moderate-High",
+        conferenceScore: 1,
+        targetVenues: "ESORICS, RAID, ACL/EMNLP, Security Workshops",
+        firstAuthorSupport: "Moderate-High — Mix of applied autonomous cyber-defense systems and academic papers.",
+        lorStrength: "Moderate-Strong",
+        lorTrackRecord: "Moderate-Strong — Strongest when working directly under a CSE/C3iHub faculty PI on publishable research.",
+        outreachType: "academic",
+        portalHint: "c3ihub.org/careers & IITK DORD Portal",
+        windows: [
+          { start: 0, end: 13, type: "rolling", label: "Quarterly & Rolling C3iHub / DORD Calls" }
+        ]
+      },
+      {
+        id: "iitkgp-cse-coeai",
+        institution: "IIT Kharagpur (Dept. of CSE & CoE-AI)",
+        shortName: "IIT Kharagpur (CSE/CoE-AI)",
+        location: "Kharagpur",
+        role: "Project Associate - Research / Non-GATE JRF",
+        category: "IITs & IISc",
+        cycleType: "Year-Round Rolling",
+        openNow: true,
+        stipend: "₹35k–₹37k/mo",
+        stipendValue: 36000,
+        openingDate: "Active rolling postings on erp.iitkgp.ac.in (SRIC)",
+        earlyDeadline: "None",
+        finalDeadline: "Multiple open calls closing early–mid December 2026 + rolling batches",
+        deadlineSummary: "Active SRIC batch closing early–mid Dec 2026 + rolling calls",
+        lorStatus: "No",
+        lorLabel: "No LoRs Required",
+        lorDetail: "No LoRs required upfront.",
+        facultyProjects: "Prof. Debdeep Mukhopadhyay (SEAL Lab — hardware & AI system security, side-channel/fault attacks on ML), Prof. Aritra Hazra (formal verification & cryptographic validation), Prof. Niloy Ganguly (trustworthy & multi-agent social AI).",
+        defaultPi: "Prof. Debdeep Mukhopadhyay / Prof. Niloy Ganguly (IIT Kharagpur)",
+        conferenceChance: "High",
+        conferenceScore: 2,
+        targetVenues: "CHES, DAC, NeurIPS, ACL/EMNLP",
+        firstAuthorSupport: "High — First authorship is well-supported when leading an experimental or formal verification track.",
+        lorStrength: "Strong",
+        lorTrackRecord: "Strong — Large, well-funded labs with strong global PhD alumni networks.",
+        outreachType: "academic",
+        portalHint: "erp.iitkgp.ac.in (SRIC Temporary Jobs) + PI Email",
+        windows: [
+          { start: 0, end: 1, type: "primary", label: "Active SRIC Batch" },
+          { start: 2, end: 13, type: "rolling", label: "Rolling SRIC Project Calls" }
+        ]
+      },
+      {
+        id: "iitr-mfsdsai",
+        institution: "IIT Roorkee (MFSDS&AI & CSE)",
+        shortName: "IIT Roorkee (MFSDS&AI)",
+        location: "Roorkee",
+        role: "Project Associate-I",
+        category: "IITs & IISc",
+        cycleType: "Year-Round Rolling",
+        openNow: true,
+        stipend: "₹31k–₹35k/mo + HRA",
+        stipendValue: 35000,
+        openingDate: "Rolling on IITR SRIC portal & direct PI outreach",
+        earlyDeadline: "None",
+        finalDeadline: "2–3 weeks per advertisement",
+        deadlineSummary: "Rolling IITR SRIC portal & direct PI outreach",
+        lorStatus: "No",
+        lorLabel: "No LoRs Required",
+        lorDetail: "No LoRs required upfront.",
+        facultyProjects: "Prof. Sparsh Mittal (Adversarial ML attacks/defenses, hardware-level AI security), Prof. Balasubramanian Raman (Cybersecurity & privacy-preserving AI).",
+        defaultPi: "Prof. Sparsh Mittal (MFSDS&AI / CSE, IIT Roorkee)",
+        conferenceChance: "Moderate-High",
+        conferenceScore: 1,
+        targetVenues: "IEEE TIFS, WACV, Pattern Recognition, Security Workshops",
+        firstAuthorSupport: "Moderate-High — High publication velocity with clear first-author ownership.",
+        lorStrength: "Moderate-Strong",
+        lorTrackRecord: "Moderate-Strong — Compact group structures ensure close PI mentorship.",
+        outreachType: "academic",
+        portalHint: "IITR SRIC Portal + Direct PI Email",
+        windows: [
+          { start: 0, end: 13, type: "rolling", label: "Rolling IITR SRIC Portal & Direct PI Outreach" }
+        ]
+      },
+      {
+        id: "iiith-mllab-precog",
+        institution: "IIIT Hyderabad (ML Lab, CSTAR & Precog)",
+        shortName: "IIIT Hyderabad",
+        location: "Hyderabad",
+        role: "Research Assistant / Pre-Doc RA",
+        category: "IIITs & Research Institutes",
+        cycleType: "Fixed Cohort Window",
+        openNow: true,
+        stipend: "₹30k–₹45k/mo",
+        stipendValue: 38000,
+        openingDate: "Bi-annual waves (Dec–Jan & May–Jul) + rolling",
+        earlyDeadline: "None",
+        finalDeadline: "2–4 weeks per R&D notification",
+        deadlineSummary: "Bi-annual waves (Dec–Jan & May–Jul) + rolling",
+        lorStatus: "No",
+        lorLabel: "No LoRs Required",
+        lorDetail: "No LoRs required upfront.",
+        facultyProjects: "Prof. Sujit Gujar (ML Lab — Multi-Agent Systems, Algorithmic Game Theory, Mechanism Design, Federated Learning privacy & fairness auditing), Prof. Ponnurangam Kumaraguru (Precog — Responsible AI & online safety), Prof. Praveen Paruchuri (multi-agent security games).",
+        defaultPi: "Prof. Sujit Gujar / Prof. Ponnurangam Kumaraguru (IIIT Hyderabad)",
+        conferenceChance: "Very High",
+        conferenceScore: 3,
+        targetVenues: "AAMAS, NeurIPS, AAAI, IJCAI, WWW",
+        firstAuthorSupport: "Very High — Strong institutional culture of B.Tech/RA first-author main-conference publications.",
+        lorStrength: "Very Strong",
+        lorTrackRecord: "Very Strong — Precog and ML Lab have established pipelines sending RAs to top global PhD/MS programs.",
+        outreachType: "academic",
+        portalHint: "IIIT-H R&D Portal + Direct Lab Email (ML Lab / Precog)",
+        windows: [
+          { start: 1, end: 2, type: "primary", label: "Winter Wave (Dec–Jan)" },
+          { start: 3, end: 5, type: "rolling", label: "Rolling R&D" },
+          { start: 6, end: 8, type: "primary", label: "Summer Wave (May–Jul)" },
+          { start: 9, end: 13, type: "rolling", label: "Rolling R&D" }
+        ]
+      },
+      {
+        id: "iiitd-cai-cse",
+        institution: "IIIT-Delhi (Infosys Centre for AI & CSE)",
+        shortName: "IIIT-Delhi (CAI / CSE)",
+        location: "New Delhi",
+        role: "Pre-Doctoral Researcher (24-Month Track)",
+        category: "IIITs & Research Institutes",
+        cycleType: "Fixed Cohort Window",
+        openNow: true,
+        stipend: "₹35k–₹50k/mo",
+        stipendValue: 42000,
+        openingDate: "Bi-annual cohorts (Nov–Dec & May–Jun) + rolling",
+        earlyDeadline: "None",
+        finalDeadline: "2–3 weeks per lab notification",
+        deadlineSummary: "Winter (Nov–Dec) & Summer (May–Jun) cohorts + rolling",
+        lorStatus: "Contacts",
+        lorLabel: "2 Referee Contacts",
+        lorDetail: "Forms ask for names and emails of 2 referees (contacted only if your application clears initial screening).",
+        facultyProjects: "Prof. Sambuddho Chakravarty (Network security, privacy & AI-assisted traffic analysis), Prof. Rajiv Ratn Shah (MIDAS Lab — multimodal safety, deepfake/misinformation defense), Prof. Md. Shad Akhtar (NLP safety & robustness).",
+        defaultPi: "Prof. Sambuddho Chakravarty / Prof. Rajiv Ratn Shah (IIIT-Delhi)",
+        conferenceChance: "High",
+        conferenceScore: 2,
+        targetVenues: "ACL, EMNLP, AAAI, ACM CCS, PETS",
+        firstAuthorSupport: "High — Dedicated 2-year Pre-Doc structure actively grooms B.Tech grads for first-author papers.",
+        lorStrength: "Very Strong",
+        lorTrackRecord: "Very Strong — Established feeder to MSR/Adobe Pre-Docs and top US/EU PhD programs.",
+        outreachType: "academic",
+        portalHint: "IIIT-Delhi Pre-Doc Portal + Lab Pages",
+        windows: [
+          { start: 0, end: 1, type: "primary", label: "Winter Cohort (Nov–Dec)" },
+          { start: 2, end: 5, type: "rolling", label: "Rolling Lab Calls" },
+          { start: 6, end: 7, type: "primary", label: "Summer Cohort (May–Jun)" },
+          { start: 8, end: 13, type: "rolling", label: "Rolling Lab Calls" }
+        ]
+      },
+      {
+        id: "tifr-mumbai-stcs",
+        institution: "TIFR Mumbai (STCS — School of Tech & CS)",
+        shortName: "TIFR Mumbai (STCS)",
+        location: "Mumbai",
+        role: "Junior Research Fellow / Project Scientific Officer (Non-GATE)",
+        category: "IIITs & Research Institutes",
+        cycleType: "Year-Round Rolling",
+        openNow: true,
+        stipend: "₹37k–₹56k/mo (B.Tech Non-GATE eligible)",
+        stipendValue: 46000,
+        openingDate: "Rolling project notifications on tifr.res.in",
+        earlyDeadline: "None (include writing sample / technical report)",
+        finalDeadline: "2–4 weeks per posting",
+        deadlineSummary: "Rolling STCS project notifications (2–4 wk windows)",
+        lorStatus: "No",
+        lorLabel: "No LoRs Required",
+        lorDetail: "No LoRs required upfront. Include a mathematical/technical writing sample or thesis draft if available.",
+        facultyProjects: "Dr. Shibashis Guha (VeriLearn — formal verification & safe reinforcement learning), Prof. Umang Bhaskar (Algorithmic Game Theory & strategic multi-agent mechanism design), Prof. Sandeep Juneja (sequential decision-making).",
+        defaultPi: "Dr. Shibashis Guha / Prof. Umang Bhaskar (STCS, TIFR Mumbai)",
+        conferenceChance: "Very High",
+        conferenceScore: 3,
+        targetVenues: "NeurIPS, ICML, AAMAS, CAV, POPL",
+        firstAuthorSupport: "Very High — Ideal if you want mathematically rigorous safety/verification proofs as first author.",
+        lorStrength: "Exceptional",
+        lorTrackRecord: "Exceptional — TIFR STCS faculty letters carry top international weight for theory and AI PhDs.",
+        outreachType: "academic",
+        portalHint: "tifr.res.in/positions + Direct Email to STCS Faculty",
+        windows: [
+          { start: 0, end: 13, type: "rolling", label: "Rolling STCS Project Notifications (2–4 wk windows)" }
+        ]
+      },
+      {
+        id: "isi-kolkata-csru-miu",
+        institution: "ISI Kolkata (CSRU & MIU)",
+        shortName: "ISI Kolkata (CSRU/MIU)",
+        location: "Kolkata",
+        role: "Project Linked Person (PLP)",
+        category: "IIITs & Research Institutes",
+        cycleType: "Year-Round Rolling",
+        openNow: true,
+        stipend: "₹31k–₹36k/mo (1 yr extendable)",
+        stipendValue: 33500,
+        openingDate: "Frequent rolling calls on isical.ac.in",
+        earlyDeadline: "None",
+        finalDeadline: "10–15 days per notice (often direct/walk-in interviews)",
+        deadlineSummary: "Frequent rolling PLP notices (10–15 day windows)",
+        lorStatus: "No",
+        lorLabel: "No LoRs Required",
+        lorDetail: "No LoRs required (verify B.Tech vs M.Tech eligibility per specific PLP notice).",
+        facultyProjects: "Cryptology & Security Research Unit (CSRU — Privacy-preserving ML, post-quantum & protocol security), Machine Intelligence Unit (MIU — Adversarial pattern recognition & game-theoretic ML).",
+        defaultPi: "Faculty Lead, CSRU / Machine Intelligence Unit (ISI Kolkata)",
+        conferenceChance: "Moderate-High",
+        conferenceScore: 1,
+        targetVenues: "IEEE TIFS, ASIACRYPT/INDOCRYPT, AAAI, Pattern Recognition",
+        firstAuthorSupport: "Moderate-High — Strong mathematical and cryptographic depth with co-authored/first-author journal & conference papers.",
+        lorStrength: "Strong",
+        lorTrackRecord: "Strong — Highly respected for cryptography, security, and statistical ML PhD admissions.",
+        outreachType: "academic",
+        portalHint: "isical.ac.in/jobs (Check every 10 days)",
+        windows: [
+          { start: 0, end: 13, type: "rolling", label: "Frequent Rolling PLP Notices (10–15 day windows)" }
+        ]
+      },
+      {
+        id: "ashoka-vachani-sac",
+        institution: "Ashoka University (Vachani School of Advanced Computing)",
+        shortName: "Ashoka University (VSAC)",
+        location: "Sonipat (NCR)",
+        role: "Pre-Doctoral Fellow / Research Associate",
+        category: "Private & Independent Hubs",
+        cycleType: "Year-Round Rolling",
+        openNow: true,
+        stipend: "~₹50k–₹60k/mo",
+        stipendValue: 55000,
+        openingDate: "Rolling on ashoka.edu.in/careers & faculty pages",
+        earlyDeadline: "None",
+        finalDeadline: "Rolling (Active peak hiring in Q4 Nov–Dec & Q2 Apr–Jun)",
+        deadlineSummary: "Peak Q4 (Nov–Dec) & Q2 (Apr–Jun) hiring + rolling",
+        lorStatus: "Contacts",
+        lorLabel: "2 Referee Contacts",
+        lorDetail: "Portal asks for names and email contacts of 2 referees (contacted post-screening).",
+        facultyProjects: "Prof. Debayan Gupta (Privacy-preserving ML, cryptographic AI & secure computation), Prof. Aalok Thakkar (Formal verification & neuro-symbolic AI), Prof. Subhabrata Samajder (Cryptography & security).",
+        defaultPi: "Prof. Debayan Gupta / Prof. Aalok Thakkar (Ashoka University)",
+        conferenceChance: "High",
+        conferenceScore: 2,
+        targetVenues: "NeurIPS, ACM CCS, PETS, POPL, CAV",
+        firstAuthorSupport: "High — US-style liberal-arts CS model with close 1-on-1 first-author mentorship.",
+        lorStrength: "Very Strong",
+        lorTrackRecord: "Very Strong — Faculty predominantly hold US PhDs and actively place Pre-Docs into top US PhD programs.",
+        outreachType: "academic",
+        portalHint: "ashoka.edu.in/careers + Direct Faculty Outreach",
+        windows: [
+          { start: 0, end: 1, type: "primary", label: "Peak Q4 Hiring (Nov–Dec)" },
+          { start: 2, end: 4, type: "rolling", label: "Rolling" },
+          { start: 5, end: 7, type: "primary", label: "Peak Q2 Hiring (Apr–Jun)" },
+          { start: 8, end: 13, type: "rolling", label: "Rolling" }
+        ]
+      },
+      {
+        id: "ai-safety-india-bits",
+        institution: "AI Safety India & BITS APPCAIR",
+        shortName: "AI Safety India & BITS APPCAIR",
+        location: "Remote/Hybrid & Goa/Hyderabad/Pilani",
+        role: "Research Fellow / Mentored Safety Track",
+        category: "Private & Independent Hubs",
+        cycleType: "Fixed Cohort Window",
+        openNow: true,
+        stipend: "Fellowship / Project stipend",
+        stipendValue: 30000,
+        openingDate: "Cohort-based (AI Safety India) / Rolling (BITS APPCAIR)",
+        earlyDeadline: "None",
+        finalDeadline: "Cohort intakes (Jan–Mar & Jun–Aug) + BITS rolling",
+        deadlineSummary: "Cohort intakes (Jan–Mar & Jun–Aug) + BITS rolling",
+        lorStatus: "No",
+        lorLabel: "No LoRs Required",
+        lorDetail: "No LoRs required. Ideal stepping-stone fellowship for building initial safety papers.",
+        facultyProjects: "AI Safety India (Multi-agent safety: emergent collusion, cascade failures, red-teaming, mechanistic interpretability), BITS Pilani APPCAIR (autonomous multi-agent systems).",
+        defaultPi: "Research Mentors (AI Safety India) / APPCAIR Faculty (BITS Pilani)",
+        conferenceChance: "Moderate-High",
+        conferenceScore: 1,
+        targetVenues: "NeurIPS/ICML Safety Workshops, AAMAS, AAAI, arXiv/LessWrong",
+        firstAuthorSupport: "Moderate-High — Mentored research sprints culminating in workshop/conference submissions.",
+        lorStrength: "Moderate-Strong",
+        lorTrackRecord: "Moderate-Strong — Great stepping-stone letters if paired with an academic co-advisor or published workshop paper.",
+        outreachType: "academic",
+        portalHint: "AI Safety India Cohort Form & BITS APPCAIR Portal",
+        windows: [
+          { start: 0, end: 1, type: "rolling", label: "BITS Rolling" },
+          { start: 2, end: 4, type: "primary", label: "Winter/Spring Cohort" },
+          { start: 5, end: 6, type: "rolling", label: "Rolling" },
+          { start: 7, end: 9, type: "primary", label: "Summer Cohort" },
+          { start: 10, end: 13, type: "rolling", label: "BITS Rolling" }
+        ]
+      }
+    ];
+
+    // 7-Step Pre-Doc Application Checklist (Exact items & categories requested)
+    const CHECKLIST_ITEMS = [
+      {
+        id: "chk-1",
+        category: "Core Documents",
+        title: "1. 1–2 Page Academic Research CV (PDF)",
+        summary: "Lead with publications/preprints, research internships, open-source agent/security repos, and CGPA (highlight non-GATE project eligibility).",
+        tip: "Put a 'Research Interests: AI Safety, Adversarial Robustness & Multi-Agent Systems' header right below your name and explicitly note 'Eligible for Non-GATE Project Associate / Pre-Doc Tracks'."
+      },
+      {
+        id: "chk-2",
+        category: "Core Documents",
+        title: "2. Official or Unofficial B.Tech Transcripts",
+        summary: "Consolidated PDF in English showing semester-wise grades and expected/actual graduation date (MM/YY).",
+        tip: "Google Careers requires your graduation date in MM/YY format on your CV and an English transcript PDF uploaded in the Education section."
+      },
+      {
+        id: "chk-3",
+        category: "Research Portfolio & Writing",
+        title: "3. 500-Word Statement of Purpose (SoP) / Research Proposal",
+        summary: "Required by Google Pre-Doc (max 500 words) and IITM RBCDSAI (300–500 words); pitch 1 concrete problem in multi-agent safety or adversarial defense.",
+        tip: "For Google DeepMind/Research India, merge your Academic CV + ≤500-word SoP into ONE single PDF file before uploading."
+      },
+      {
+        id: "chk-4",
+        category: "Research Portfolio & Writing",
+        title: "4. Public Code & Reproducible Artifact Links",
+        summary: "Clean GitHub repositories with READMEs, evaluation harnesses, or red-teaming/multi-agent benchmarks.",
+        tip: "Pin 2–3 repositories with clear architecture diagrams, reproduction commands, and evaluation metrics—PIs frequently inspect GitHub before shortlisting."
+      },
+      {
+        id: "chk-5",
+        category: "Core Documents",
+        title: "5. 2–3 Referee Contacts for Letters of Recommendation",
+        summary: "Inform thesis/internship advisors in advance (only MSR India requires uploaded LoRs upfront; Ashoka, IIIT-D, IITM RBCDSAI, IISc KIAC ask for referee contacts).",
+        tip: "Send your referees a 1-page summary of your safety/multi-agent work by late December so they are ready when MSR India opens in early January."
+      },
+      {
+        id: "chk-6",
+        category: "Faculty Outreach & Strategy",
+        title: "6. Targeted Cold Emails to Faculty PIs",
+        summary: "For IITs/IISc/IIITH, email the PI directly with a 150-word pitch citing their recent grant/paper (do not rely solely on central R&D portals).",
+        tip: "Use Tab 4 (PI Email & SoP Generator) to generate a crisp 150-word email referencing their exact lab or recent grant (e.g., Prof. Tanmoy Chakraborty's Nov 2026 Google Safeworks grant)."
+      },
+      {
+        id: "chk-7",
+        category: "Interviews & Work Tests",
+        title: "7. 72-Hour Take-Home Coding / Paper Implementation Prep",
+        summary: "Labs like IISc QUEST and MSR India test end-to-end engineering, ML debugging, and paper reproduction within strict 48–72 hour windows.",
+        tip: "Practice clean PyTorch experiment logging, RL/LLM agent evaluation loops, and algorithmic problem-solving without external AI assistance (strictly enforced at Adobe & Google)."
+      }
+    ];
+
+    const PIPELINE_STAGES = [
+      "Shortlisted",
+      "Preparing Docs",
+      "Applied / Emailed PI",
+      "Interviewing",
+      "Offer"
+    ];
+
+    // =========================================================================
+    // PERSISTENT STATE (localStorage with safe fallback)
+    // =========================================================================
+    const STORAGE_KEY = "india_ai_safety_predoc_hub_v1";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          return JSON.parse(raw);
+        }
+      } catch (e) {
+        // Fallback if localStorage is blocked
+      }
+      // Default starter state with 3 high-priority bookmarks so pipeline is immediately useful
+      return {
+        checklist: {},
+        pipeline: [
+          {
+            id: "google-deepmind-india",
+            stage: "Preparing Docs",
+            reminder: "2026-12-10",
+            notes: "Merge Academic CV + max 500-word SoP into single PDF. Check Student Researcher 2027 (Dec 4–13) & Graduate Pre-Doc (mid-Dec)."
+          },
+          {
+            id: "iitm-rbcdsai-cerai",
+            stage: "Shortlisted",
+            reminder: "2026-12-18",
+            notes: "Submit before 20th of the month cutoff; shortlist Prof. B. Ravindran & CeRAI Agent Governance group."
+          },
+          {
+            id: "iitd-scai-lcs2",
+            stage: "Shortlisted",
+            reminder: "2026-12-05",
+            notes: "Send 150-word cold email to Prof. Tanmoy Chakraborty regarding Nov 2026 Google Safeworks Multi-Agent Safety grant."
+          }
+        ],
+        profile: {
+          name: "",
+          college: "",
+          project: "",
+          skills: "PyTorch, Multi-Agent Evaluation, LLM Red-Teaming, Python"
+        }
+      };
+    }
+
+    let appState = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+      updateTelemetry();
+    }
+
+    // UI Transient State
+    let activeTab = "timeline";
+    let tlFilters = {
+      category: "All",
+      cycle: "All",
+      lor: "All",
+      search: "",
+      openNow: false
+    };
+    let mxState = {
+      search: "",
+      category: "All",
+      sort: "default",
+      view: "table"
+    };
+    let compareIds = [];
+    let drawerProgramId = null;
+    let checklistCategoryFilter = "All";
+    let pipelineStageFilter = "All";
+    let genState = {
+      programId: PROGRAMS[0].id,
+      templateType: "coldEmail"
+    };
+
+    // =========================================================================
+    // UTILITY FUNCTIONS
+    // =========================================================================
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toastMsg");
+      toastMsg.textContent = message;
+      toast.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-2", "opacity-0");
+      });
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("translate-y-2", "opacity-0");
+        setTimeout(() => toast.classList.add("hidden"), 200);
+      }, 2400);
+    }
+
+    // Iframe-safe copy to clipboard using document.execCommand('copy')
+    function copyTextSafe(text, successLabel = "Copied to clipboard!") {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.left = "-9999px";
+      textarea.style.top = "0";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(successLabel);
+      } catch (err) {
+        showToast("Unable to copy automatically — please select and copy.");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getConfBadgeClass(level) {
+      if (level === "Extremely High") return "bg-emerald-500/15 text-emerald-300 border-emerald-500/40";
+      if (level === "Very High") return "bg-sky-500/15 text-sky-300 border-sky-500/40";
+      if (level === "High") return "bg-indigo-500/15 text-indigo-300 border-indigo-500/40";
+      return "bg-slate-700/50 text-slate-300 border-slate-600";
+    }
+
+    function getLorBadgeClass(status) {
+      if (status === "No") return "bg-emerald-500/15 text-emerald-300 border-emerald-500/35";
+      if (status === "Contacts") return "bg-amber-500/15 text-amber-300 border-amber-500/35";
+      return "bg-rose-500/15 text-rose-300 border-rose-500/40";
+    }
+
+    function isBookmarked(id) {
+      return appState.pipeline.some(item => item.id === id);
+    }
+
+    // =========================================================================
+    // HEADER TELEMETRY & TAB NAVIGATION
+    // =========================================================================
+    function updateTelemetry() {
+      const openNowCount = PROGRAMS.filter(p => p.openNow).length;
+      const zeroLorCount = PROGRAMS.filter(p => p.lorStatus === "No").length;
+      const bookmarkedCount = appState.pipeline.length;
+      const completedChk = CHECKLIST_ITEMS.filter(item => !!appState.checklist[item.id]).length;
+      const pct = Math.round((completedChk / CHECKLIST_ITEMS.length) * 100);
+
+      document.getElementById("headerTelemetry").innerHTML = `
+        <div class="px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-slate-400">Open Nov–Dec:</span>
+          <strong class="text-white font-mono">${openNowCount}/21</strong>
+        </div>
+        <div class="px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 flex items-center gap-1.5">
+          <span class="text-slate-400">Zero LoRs:</span>
+          <strong class="text-sky-300 font-mono">${zeroLorCount}</strong>
+        </div>
+        <div class="px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 flex items-center gap-1.5">
+          <span class="text-slate-400">Tracked:</span>
+          <strong class="text-indigo-300 font-mono">${bookmarkedCount}</strong>
+        </div>
+        <div class="px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 flex items-center gap-1.5">
+          <span class="text-slate-400">Readiness:</span>
+          <strong class="text-emerald-300 font-mono">${pct}%</strong>
+        </div>
+      `;
+
+      document.getElementById("navTrackerBadge").textContent = bookmarkedCount;
+    }
+
+    function switchTab(tabId) {
+      activeTab = tabId;
+      document.querySelectorAll(".nav-tab-btn").forEach(btn => {
+        const isTarget = btn.dataset.tab === tabId;
+        if (isTarget) {
+          btn.className = "nav-tab-btn group flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-sky-500/15 text-sky-300 border border-sky-500/40 shadow-sm";
+        } else {
+          btn.className = "nav-tab-btn group flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-400 hover:text-slate-200 hover:bg-slate-800/70 border border-transparent";
+        }
+      });
+
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.add("hidden");
+      });
+      const activePanel = document.getElementById(`tab-${tabId}`);
+      if (activePanel) {
+        activePanel.classList.remove("hidden");
+      }
+
+      if (tabId === "matrix") renderMatrix();
+      if (tabId === "tracker") renderTrackerTab();
+      if (tabId === "generator") renderGenerator();
+    }
+
+    // =========================================================================
+    // TAB 1: INTERACTIVE GANTT TIMELINE
+    // =========================================================================
+    function renderGanttHeader() {
+      const header = document.getElementById("ganttMonthsHeader");
+      header.innerHTML = MONTHS.map((m, i) => {
+        const isCurrent = i === 0;
+        return `
+          <div class="py-2.5 px-1 text-center border-r border-slate-800/70 ${isCurrent ? "bg-sky-500/15 text-sky-300 font-bold shadow-[inset_0_-2px_0_#38bdf8]" : ""}">
+            <div>${m}</div>
+            ${isCurrent ? '<div class="text-[9px] text-sky-400 tracking-tighter">NOW</div>' : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function getBarStyleClasses(type) {
+      switch (type) {
+        case "primary":
+          return "bg-emerald-500/20 border-emerald-400/80 text-emerald-200";
+        case "interview":
+          return "bg-amber-500/20 border-amber-400/80 text-amber-200";
+        case "monthly":
+          return "bg-purple-500/20 border-purple-400/80 text-purple-200";
+        case "join":
+          return "bg-pink-500/25 border-pink-400/80 text-pink-200 text-center";
+        default:
+          return "bg-sky-500/15 border-sky-400/70 text-sky-200";
+      }
+    }
+
+    function renderGantt() {
+      const filtered = PROGRAMS.filter(p => {
+        if (tlFilters.category !== "All" && p.category !== tlFilters.category) return false;
+        if (tlFilters.cycle !== "All" && p.cycleType !== tlFilters.cycle) return false;
+        if (tlFilters.lor !== "All" && p.lorStatus !== tlFilters.lor) return false;
+        if (tlFilters.openNow && !p.openNow) return false;
+        if (tlFilters.search) {
+          const hay = `${p.institution} ${p.role} ${p.facultyProjects} ${p.deadlineSummary} ${p.targetVenues}`.toLowerCase();
+          if (!hay.includes(tlFilters.search)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("tlShownCount").textContent = `${filtered.length}/21`;
+
+      const openNowBtn = document.getElementById("tlOpenNowBtn");
+      const openNowDot = document.getElementById("tlOpenNowDot");
+      if (tlFilters.openNow) {
+        openNowBtn.className = "flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold border border-emerald-400/60 bg-emerald-500/20 text-emerald-200 transition-all";
+        openNowDot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-ping";
+      } else {
+        openNowBtn.className = "flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 hover:border-emerald-500/50 transition-all";
+        openNowDot.className = "w-2 h-2 rounded-full bg-slate-500";
+      }
+
+      const body = document.getElementById("ganttBody");
+      if (filtered.length === 0) {
+        body.innerHTML = `
+          <div class="p-10 text-center text-slate-400 text-sm">
+            No institutions match your current filter combination. Click <strong class="text-sky-400">Reset</strong> to restore all 21 programs.
+          </div>
+        `;
+        return;
+      }
+
+      const bgColumnsHtml = MONTHS.map((_, idx) => {
+        return `<div class="h-full border-r border-slate-800/50 ${idx === 0 ? "bg-sky-500/[0.07] border-x border-dashed border-sky-500/30" : ""}"></div>`;
+      }).join("");
+
+      body.innerHTML = filtered.map(prog => {
+        const bookmarked = isBookmarked(prog.id);
+        const barsHtml = prog.windows.map(w => {
+          const colStart = w.start + 1;
+          const colEnd = w.end + 2;
+          const barClass = getBarStyleClasses(w.type);
+          const tooltipText = `${prog.institution} • ${w.label} (${MONTHS[w.start]} – ${MONTHS[w.end]})`;
+          return `
+            <div
+              class="gantt-bar ${barClass}"
+              style="grid-column: ${colStart} / ${colEnd};"
+              data-tooltip="${escapeHtml(tooltipText)}"
+            >
+              ${escapeHtml(w.label)}
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="gantt-row-grid group hover:bg-sky-500/[0.05] transition-colors cursor-pointer" data-prog-id="${prog.id}">
+            <!-- Sticky Left Column -->
+            <div class="px-4 py-3 border-r border-slate-800 sticky left-0 bg-slate-900/95 group-hover:bg-slate-850 z-10 flex items-start justify-between gap-2 transition-colors">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  ${prog.openNow ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" title="Open Now (Nov–Dec 2026)"></span>' : ""}
+                  <span class="text-xs sm:text-[13px] font-bold text-slate-100 truncate">${escapeHtml(prog.institution)}</span>
+                </div>
+                <div class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(prog.role)}</div>
+                <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                  <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-950 text-sky-300 border border-slate-800">${escapeHtml(prog.stipend.split("(")[0].trim())}</span>
+                  <span class="text-[10px] font-mono px-1.5 py-0.5 rounded border ${getLorBadgeClass(prog.lorStatus)}">${escapeHtml(prog.lorLabel)}</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                class="tl-star-btn p-1.5 rounded-lg border transition-colors shrink-0 ${bookmarked ? "bg-amber-500/20 border-amber-400/50 text-amber-300" : "bg-slate-950/80 border-slate-800 text-slate-500 hover:text-amber-300"}"
+                data-star-id="${prog.id}"
+                title="${bookmarked ? "Bookmarked in My Tracker" : "Bookmark to My Tracker"}"
+              >
+                <svg class="w-3.5 h-3.5" fill="${bookmarked ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- 14-Month Timeline Area -->
+            <div class="relative months-14-grid items-center py-3 min-h-[68px]">
+              <div class="absolute inset-0 months-14-grid pointer-events-none">
+                ${bgColumnsHtml}
+              </div>
+              ${barsHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Attach Row Click & Star Click Events
+      body.querySelectorAll("[data-prog-id]").forEach(row => {
+        row.addEventListener("click", (e) => {
+          if (e.target.closest(".tl-star-btn")) return;
+          openDetailDrawer(row.dataset.progId);
+        });
+      });
+
+      body.querySelectorAll(".tl-star-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleBookmark(btn.dataset.starId);
+          renderGantt();
+        });
+      });
+
+      // Attach Hover Tooltips on Bars
+      const tooltip = document.getElementById("ganttTooltip");
+      body.querySelectorAll(".gantt-bar").forEach(bar => {
+        bar.addEventListener("mouseenter", () => {
+          tooltip.textContent = bar.dataset.tooltip;
+          tooltip.classList.remove("hidden");
+        });
+        bar.addEventListener("mousemove", (e) => {
+          tooltip.style.left = `${Math.min(e.clientX + 12, window.innerWidth - 280)}px`;
+          tooltip.style.top = `${e.clientY - 38}px`;
+        });
+        bar.addEventListener("mouseleave", () => {
+          tooltip.classList.add("hidden");
+        });
+      });
+    }
+
+    // =========================================================================
+    // SLIDE-OVER DETAIL DRAWER
+    // =========================================================================
+    function openDetailDrawer(programId) {
+      const prog = PROGRAMS.find(p => p.id === programId);
+      if (!prog) return;
+      drawerProgramId = prog.id;
+
+      document.getElementById("drawerBadges").innerHTML = `
+        <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-slate-800 text-slate-300 border border-slate-700">${escapeHtml(prog.category)}</span>
+        <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-slate-800 text-sky-300 border border-slate-700">${escapeHtml(prog.cycleType)}</span>
+        ${prog.openNow ? '<span class="px-2 py-0.5 text-[11px] font-mono rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Open Nov–Dec \'26</span>' : ""}
+      `;
+      document.getElementById("drawerTitle").textContent = prog.institution;
+      document.getElementById("drawerSubtitle").textContent = `${prog.role} • ${prog.location} • ${prog.stipend}`;
+
+      document.getElementById("drawerContent").innerHTML = `
+        <!-- Deadlines Box -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 space-y-2.5">
+          <div class="text-xs font-mono uppercase tracking-wider text-sky-400 font-bold">Application Opening &amp; Deadlines</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div>
+              <span class="text-slate-500 block">Opening Window</span>
+              <span class="text-slate-100 font-medium">${escapeHtml(prog.openingDate)}</span>
+            </div>
+            <div>
+              <span class="text-slate-500 block">Early / Priority Deadline</span>
+              <span class="text-slate-100 font-medium">${escapeHtml(prog.earlyDeadline)}</span>
+            </div>
+            <div class="sm:col-span-2 pt-1 border-t border-slate-800/80">
+              <span class="text-slate-500 block">Final Deadline &amp; Timeline</span>
+              <span class="text-emerald-300 font-semibold">${escapeHtml(prog.finalDeadline)}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Faculty & Projects -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 space-y-2">
+          <div class="text-xs font-mono uppercase tracking-wider text-indigo-400 font-bold">Active Faculty &amp; Research Projects (AI Safety, Security &amp; Multi-Agent)</div>
+          <p class="text-xs sm:text-[13px] text-slate-200 leading-relaxed">${escapeHtml(prog.facultyProjects)}</p>
+        </div>
+
+        <!-- Publication Odds & First-Author Support -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono uppercase text-slate-400">Top Conference Odds</span>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded border ${getConfBadgeClass(prog.conferenceChance)}">${escapeHtml(prog.conferenceChance)}</span>
+            </div>
+            <div class="text-xs text-slate-200 font-medium pt-1">Venues: <span class="text-sky-300">${escapeHtml(prog.targetVenues)}</span></div>
+          </div>
+
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono uppercase text-slate-400">LoR Rule to Apply</span>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded border ${getLorBadgeClass(prog.lorStatus)}">${escapeHtml(prog.lorLabel)}</span>
+            </div>
+            <div class="text-xs text-slate-300 pt-1">${escapeHtml(prog.lorDetail)}</div>
+          </div>
+        </div>
+
+        <!-- First-Author Support -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 space-y-1.5">
+          <div class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold">First-Author Publication Support</div>
+          <p class="text-xs sm:text-[13px] text-slate-200 leading-relaxed">${escapeHtml(prog.firstAuthorSupport)}</p>
+        </div>
+
+        <!-- LoR Strength & Grad School Track Record -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">Grad School LoR Strength</span>
+            <span class="text-xs font-bold text-amber-300">${escapeHtml(prog.lorStrength)}</span>
+          </div>
+          <p class="text-xs sm:text-[13px] text-slate-200 leading-relaxed">${escapeHtml(prog.lorTrackRecord)}</p>
+        </div>
+
+        <!-- Submission Channel Hint -->
+        <div class="bg-sky-500/10 border border-sky-500/30 rounded-xl p-3.5 text-xs text-sky-200 flex items-center justify-between gap-2">
+          <div>
+            <span class="font-mono uppercase text-[10px] text-sky-400 block">Primary Application Channel</span>
+            <span class="font-semibold">${escapeHtml(prog.portalHint)}</span>
+          </div>
+        </div>
+      `;
+
+      updateDrawerButtons();
+
+      const drawer = document.getElementById("detailDrawer");
+      const backdrop = document.getElementById("drawerBackdrop");
+      const panel = document.getElementById("drawerPanel");
+      drawer.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        backdrop.classList.remove("opacity-0");
+        panel.classList.remove("translate-x-full");
+      });
+    }
+
+    function updateDrawerButtons() {
+      if (!drawerProgramId) return;
+      const bookmarked = isBookmarked(drawerProgramId);
+      const bmBtn = document.getElementById("drawerBookmarkBtn");
+      if (bookmarked) {
+        bmBtn.className = "px-4 py-2 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5";
+        bmBtn.innerHTML = `<span>✓ Bookmarked in My Tracker</span>`;
+      } else {
+        bmBtn.className = "px-4 py-2 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 flex items-center gap-1.5";
+        bmBtn.innerHTML = `<span>+ Bookmark to My Tracker</span>`;
+      }
+
+      const inCompare = compareIds.includes(drawerProgramId);
+      const cmpBtn = document.getElementById("drawerCompareBtn");
+      cmpBtn.textContent = inCompare ? "✓ In Compare Tray" : "+ Compare";
+    }
+
+    function closeDetailDrawer() {
+      const drawer = document.getElementById("detailDrawer");
+      const backdrop = document.getElementById("drawerBackdrop");
+      const panel = document.getElementById("drawerPanel");
+      backdrop.classList.add("opacity-0");
+      panel.classList.add("translate-x-full");
+      setTimeout(() => {
+        drawer.classList.add("hidden");
+      }, 280);
+    }
+
+    // =========================================================================
+    // TAB 2: MASTER MATRIX & SIDE-BY-SIDE COMPARE
+    // =========================================================================
+    function getFilteredSortedMatrixPrograms() {
+      let list = PROGRAMS.filter(p => {
+        if (mxState.category !== "All" && p.category !== mxState.category) return false;
+        if (mxState.search) {
+          const hay = `${p.institution} ${p.role} ${p.facultyProjects} ${p.targetVenues} ${p.deadlineSummary}`.toLowerCase();
+          if (!hay.includes(mxState.search)) return false;
+        }
+        return true;
+      });
+
+      if (mxState.sort === "conf") {
+        list = [...list].sort((a, b) => b.conferenceScore - a.conferenceScore);
+      } else if (mxState.sort === "comp") {
+        list = [...list].sort((a, b) => b.stipendValue - a.stipendValue);
+      } else if (mxState.sort === "lor") {
+        const order = { No: 0, Contacts: 1, Yes: 2 };
+        list = [...list].sort((a, b) => order[a.lorStatus] - order[b.lorStatus]);
+      } else if (mxState.sort === "name") {
+        list = [...list].sort((a, b) => a.institution.localeCompare(b.institution));
+      }
+      return list;
+    }
+
+    function toggleCompareId(id) {
+      if (compareIds.includes(id)) {
+        compareIds = compareIds.filter(x => x !== id);
+      } else {
+        if (compareIds.length >= 3) {
+          showToast("You can compare up to 3 institutions at a time.");
+          return;
+        }
+        compareIds.push(id);
+      }
+      updateCompareTray();
+      updateDrawerButtons();
+      if (activeTab === "matrix") renderMatrix();
+    }
+
+    function updateCompareTray() {
+      const tray = document.getElementById("compareTray");
+      const badge = document.getElementById("navCompareBadge");
+      const chips = document.getElementById("compareTrayChips");
+
+      if (compareIds.length === 0) {
+        tray.classList.add("hidden");
+        badge.classList.add("hidden");
+        return;
+      }
+
+      tray.classList.remove("hidden");
+      badge.classList.remove("hidden");
+      badge.textContent = `${compareIds.length}/3`;
+
+      chips.innerHTML = compareIds.map(id => {
+        const p = PROGRAMS.find(x => x.id === id);
+        return `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-500/20 border border-indigo-400/40 text-indigo-200 text-xs font-semibold">
+            <span>${escapeHtml(p.shortName)}</span>
+            <button type="button" data-remove-cmp="${id}" class="text-indigo-300 hover:text-white font-bold">×</button>
+          </span>
+        `;
+      }).join("");
+
+      chips.querySelectorAll("[data-remove-cmp]").forEach(btn => {
+        btn.addEventListener("click", () => toggleCompareId(btn.dataset.removeCmp));
+      });
+    }
+
+    function renderMatrix() {
+      const list = getFilteredSortedMatrixPrograms();
+      const tableContainer = document.getElementById("mxTableContainer");
+      const cardsContainer = document.getElementById("mxCardsContainer");
+
+      if (mxState.view === "table") {
+        tableContainer.classList.remove("hidden");
+        cardsContainer.classList.add("hidden");
+      } else {
+        tableContainer.classList.add("hidden");
+        cardsContainer.classList.remove("hidden");
+      }
+
+      // Render Matrix Table
+      const tbody = document.getElementById("mxTableBody");
+      tbody.innerHTML = list.map(p => {
+        const checked = compareIds.includes(p.id);
+        const bookmarked = isBookmarked(p.id);
+        return `
+          <tr class="hover:bg-slate-800/40 transition-colors">
+            <td class="py-3.5 px-3 text-center align-top">
+              <input
+                type="checkbox"
+                data-cmp-id="${p.id}"
+                ${checked ? "checked" : ""}
+                class="w-4 h-4 rounded border-slate-600 bg-slate-950 text-indigo-500 focus:ring-indigo-500 cursor-pointer"
+                title="Select to compare (max 3)"
+              />
+            </td>
+            <td class="py-3.5 px-4 align-top">
+              <div class="font-bold text-white text-[13px]">${escapeHtml(p.institution)}</div>
+              <div class="text-slate-400 mt-0.5">${escapeHtml(p.role)}</div>
+              <div class="mt-1.5 flex flex-wrap gap-1">
+                <span class="px-1.5 py-0.5 rounded bg-slate-950 text-sky-300 font-mono text-[10px] border border-slate-800">${escapeHtml(p.stipend)}</span>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 align-top text-slate-300 leading-relaxed max-w-md">
+              ${escapeHtml(p.facultyProjects)}
+            </td>
+            <td class="py-3.5 px-4 align-top">
+              <div class="text-slate-200 font-medium">${escapeHtml(p.deadlineSummary)}</div>
+              <span class="inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-400">${escapeHtml(p.cycleType)}</span>
+            </td>
+            <td class="py-3.5 px-4 align-top">
+              <span class="inline-block px-2 py-0.5 rounded text-[11px] font-semibold border ${getConfBadgeClass(p.conferenceChance)}">${escapeHtml(p.conferenceChance)}</span>
+              <div class="text-[11px] text-slate-400 mt-1">${escapeHtml(p.targetVenues)}</div>
+            </td>
+            <td class="py-3.5 px-4 align-top">
+              <span class="inline-block px-2 py-0.5 rounded text-[11px] font-semibold border ${getLorBadgeClass(p.lorStatus)}">${escapeHtml(p.lorLabel)}</span>
+              <div class="text-[11px] text-amber-300/90 mt-1 font-medium">LoR Weight: ${escapeHtml(p.lorStrength)}</div>
+            </td>
+            <td class="py-3.5 px-4 align-top text-right space-y-1.5">
+              <button type="button" data-open-drawer="${p.id}" class="w-full px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-[11px] border border-slate-700">
+                Details
+              </button>
+              <button type="button" data-bm-id="${p.id}" class="w-full px-2.5 py-1 rounded font-semibold text-[11px] border ${bookmarked ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" : "bg-sky-500/15 text-sky-300 border-sky-500/30 hover:bg-sky-500/25"}">
+                ${bookmarked ? "✓ Tracked" : "+ Track"}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      // Render Cards Grid
+      cardsContainer.innerHTML = list.map(p => {
+        const checked = compareIds.includes(p.id);
+        const bookmarked = isBookmarked(p.id);
+        return `
+          <div class="glass-card rounded-xl p-4 flex flex-col justify-between gap-3 hover:border-sky-500/40 transition-all">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-mono uppercase tracking-wider text-sky-400">${escapeHtml(p.category)}</span>
+                  <h3 class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(p.institution)}</h3>
+                  <p class="text-xs text-slate-400">${escapeHtml(p.role)}</p>
+                </div>
+                <label class="inline-flex items-center gap-1.5 text-[11px] font-mono text-indigo-300 cursor-pointer bg-slate-950 px-2 py-1 rounded border border-slate-800">
+                  <input type="checkbox" data-cmp-id="${p.id}" ${checked ? "checked" : ""} class="rounded bg-slate-900 border-slate-600 text-indigo-500" />
+                  <span>Compare</span>
+                </label>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950 text-sky-300 border border-slate-800">${escapeHtml(p.stipend)}</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-semibold border ${getConfBadgeClass(p.conferenceChance)}">Conf: ${escapeHtml(p.conferenceChance)}</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-semibold border ${getLorBadgeClass(p.lorStatus)}">${escapeHtml(p.lorLabel)}</span>
+              </div>
+
+              <p class="text-xs text-slate-300 line-clamp-3 leading-relaxed">${escapeHtml(p.facultyProjects)}</p>
+            </div>
+
+            <div class="pt-2.5 border-t border-slate-800/80 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-slate-400 truncate">${escapeHtml(p.deadlineSummary)}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-open-drawer="${p.id}" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-white font-semibold">Inspect</button>
+                <button type="button" data-bm-id="${p.id}" class="px-2.5 py-1 rounded text-xs font-semibold ${bookmarked ? "bg-emerald-500/20 text-emerald-300" : "bg-sky-500/20 text-sky-300"}">
+                  ${bookmarked ? "✓" : "+"}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Bind Matrix Events
+      document.querySelectorAll("[data-cmp-id]").forEach(cb => {
+        cb.addEventListener("change", () => toggleCompareId(cb.dataset.cmpId));
+      });
+      document.querySelectorAll("[data-open-drawer]").forEach(btn => {
+        btn.addEventListener("click", () => openDetailDrawer(btn.dataset.openDrawer));
+      });
+      document.querySelectorAll("[data-bm-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          toggleBookmark(btn.dataset.bmId);
+          renderMatrix();
+        });
+      });
+    }
+
+    function openCompareModal() {
+      if (compareIds.length === 0) return;
+      const selected = compareIds.map(id => PROGRAMS.find(p => p.id === id)).filter(Boolean);
+
+      const rows = [
+        { label: "Location & Role", fn: p => `${p.location} • ${p.role}` },
+        { label: "Compensation / Stipend", fn: p => p.stipend },
+        { label: "Opening & Deadlines", fn: p => `${p.openingDate}<br/><strong class="text-emerald-300">${p.finalDeadline}</strong>` },
+        { label: "Active Faculty & Projects", fn: p => p.facultyProjects },
+        { label: "Top Conference Odds", fn: p => `<strong>${p.conferenceChance}</strong> (${p.targetVenues})` },
+        { label: "First-Author Support", fn: p => p.firstAuthorSupport },
+        { label: "LoR Required to Apply", fn: p => `<strong>${p.lorLabel}</strong> — ${p.lorDetail}` },
+        { label: "Grad School LoR Strength", fn: p => `<strong>${p.lorStrength}</strong> — ${p.lorTrackRecord}` }
+      ];
+
+      document.getElementById("compareModalBody").innerHTML = `
+        <table class="w-full text-left border-collapse min-w-[680px] text-xs">
+          <thead>
+            <tr class="border-b border-slate-700">
+              <th class="py-3 px-4 w-44 font-mono uppercase text-slate-400">Dimension</th>
+              ${selected.map(p => `
+                <th class="py-3 px-4 bg-slate-950/70 border-l border-slate-800">
+                  <div class="text-sm font-extrabold text-white">${escapeHtml(p.institution)}</div>
+                  <div class="text-[11px] font-normal text-sky-400 mt-0.5">${escapeHtml(p.category)}</div>
+                </th>
+              `).join("")}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800">
+            ${rows.map(r => `
+              <tr>
+                <td class="py-3.5 px-4 font-semibold text-slate-300 bg-slate-950/40 align-top">${r.label}</td>
+                ${selected.map(p => `
+                  <td class="py-3.5 px-4 text-slate-200 leading-relaxed border-l border-slate-800 align-top">${r.fn(p)}</td>
+                `).join("")}
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+
+      document.getElementById("compareModal").classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // TAB 3: MY TRACKER & 7-STEP PRE-DOC READINESS CHECKLIST
+    // =========================================================================
+    function toggleBookmark(programId) {
+      const idx = appState.pipeline.findIndex(item => item.id === programId);
+      const prog = PROGRAMS.find(p => p.id === programId);
+      if (idx >= 0) {
+        appState.pipeline.splice(idx, 1);
+        showToast(`Removed ${prog.shortName} from tracker`);
+      } else {
+        appState.pipeline.unshift({
+          id: programId,
+          stage: "Shortlisted",
+          reminder: "",
+          notes: ""
+        });
+        showToast(`Bookmarked ${prog.shortName} to My Tracker!`);
+      }
+      saveState();
+      updateDrawerButtons();
+      if (activeTab === "tracker") renderTrackerTab();
+    }
+
+    function renderChecklist() {
+      const categories = ["All", "Core Documents", "Research Portfolio & Writing", "Faculty Outreach & Strategy", "Interviews & Work Tests"];
+      const completedCount = CHECKLIST_ITEMS.filter(item => !!appState.checklist[item.id]).length;
+      const pct = Math.round((completedCount / CHECKLIST_ITEMS.length) * 100);
+
+      document.getElementById("checklistProgressLabel").textContent = `${completedCount} of ${CHECKLIST_ITEMS.length} Steps Completed`;
+      document.getElementById("checklistProgressPct").textContent = `${pct}%`;
+      document.getElementById("checklistProgressBar").style.width = `${pct}%`;
+
+      const pillsEl = document.getElementById("checklistCatPills");
+      pillsEl.innerHTML = categories.map(cat => {
+        const active = checklistCategoryFilter === cat;
+        return `
+          <button
+            type="button"
+            data-chk-cat="${cat}"
+            class="px-2.5 py-1 rounded-md text-[11px] font-semibold border transition-colors ${active ? "bg-sky-500/20 text-sky-300 border-sky-500/40" : "bg-slate-950 text-slate-400 border-slate-800 hover:text-slate-200"}"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join("");
+
+      pillsEl.querySelectorAll("[data-chk-cat]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          checklistCategoryFilter = btn.dataset.chkCat;
+          renderChecklist();
+        });
+      });
+
+      const visibleItems = CHECKLIST_ITEMS.filter(item => checklistCategoryFilter === "All" || item.category === checklistCategoryFilter);
+      const listEl = document.getElementById("checklistItemsList");
+
+      listEl.innerHTML = visibleItems.map(item => {
+        const checked = !!appState.checklist[item.id];
+        return `
+          <div class="rounded-xl border p-3.5 transition-all ${checked ? "bg-emerald-950/20 border-emerald-500/30" : "bg-slate-950/90 border-slate-800 hover:border-slate-700"}">
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input
+                type="checkbox"
+                data-chk-id="${item.id}"
+                ${checked ? "checked" : ""}
+                class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-slate-900 text-emerald-500 focus:ring-emerald-500 cursor-pointer shrink-0"
+              />
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <span class="text-xs sm:text-[13px] font-bold ${checked ? "line-through text-slate-400" : "text-white"}">${escapeHtml(item.title)}</span>
+                  <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">${escapeHtml(item.category)}</span>
+                </div>
+                <p class="text-xs text-slate-300 mt-1 leading-relaxed">${escapeHtml(item.summary)}</p>
+                <div class="mt-2 text-[11px] text-sky-300/90 bg-sky-500/10 border border-sky-500/20 rounded-lg px-2.5 py-1.5">
+                  <strong>Pro Tip:</strong> ${escapeHtml(item.tip)}
+                </div>
+              </div>
+            </label>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll("[data-chk-id]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          appState.checklist[cb.dataset.chkId] = cb.checked;
+          saveState();
+          renderChecklist();
+        });
+      });
+    }
+
+    function renderPipeline() {
+      // Populate quick-add select with non-bookmarked institutions
+      const addSelect = document.getElementById("trackerAddSelect");
+      const unbookmarked = PROGRAMS.filter(p => !isBookmarked(p.id));
+      addSelect.innerHTML = `<option value="">+ Bookmark a Lab (${unbookmarked.length} left)...</option>` +
+        unbookmarked.map(p => `<option value="${p.id}">${escapeHtml(p.institution)}</option>`).join("");
+
+      // Render Stage Tabs
+      const stageTabsEl = document.getElementById("pipelineStageTabs");
+      const allStages = ["All", ...PIPELINE_STAGES];
+      stageTabsEl.innerHTML = allStages.map(st => {
+        const count = st === "All"
+          ? appState.pipeline.length
+          : appState.pipeline.filter(item => item.stage === st).length;
+        const active = pipelineStageFilter === st;
+        return `
+          <button
+            type="button"
+            data-stage-tab="${st}"
+            class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all flex items-center gap-1.5 ${active ? "bg-indigo-500/20 text-indigo-200 border-indigo-400/50" : "bg-slate-950 text-slate-400 border-slate-800 hover:text-slate-200"}"
+          >
+            <span>${st}</span>
+            <span class="font-mono text-[10px] px-1.5 rounded bg-slate-900 text-slate-300">${count}</span>
+          </button>
+        `;
+      }).join("");
+
+      stageTabsEl.querySelectorAll("[data-stage-tab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          pipelineStageFilter = btn.dataset.stageTab;
+          renderPipeline();
+        });
+      });
+
+      // Render Cards
+      const container = document.getElementById("pipelineCardsContainer");
+      const visible = appState.pipeline.filter(item => pipelineStageFilter === "All" || item.stage === pipelineStageFilter);
+
+      if (visible.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 text-center border border-dashed border-slate-800 rounded-xl text-xs text-slate-400">
+            No bookmarked institutions in <strong class="text-slate-200">${pipelineStageFilter}</strong>. Use the dropdown above or click the star icon in the Timeline to track labs.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = visible.map(item => {
+        const prog = PROGRAMS.find(p => p.id === item.id);
+        if (!prog) return "";
+        const stageIdx = PIPELINE_STAGES.indexOf(item.stage);
+
+        return `
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 space-y-3 hover:border-slate-700 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" data-pipe-open="${prog.id}" class="text-sm font-extrabold text-white hover:text-sky-400 text-left transition-colors">
+                    ${escapeHtml(prog.institution)}
+                  </button>
+                  <span class="px-2 py-0.5 text-[10px] font-mono rounded border ${getLorBadgeClass(prog.lorStatus)}">${escapeHtml(prog.lorLabel)}</span>
+                </div>
+                <div class="text-xs text-slate-400 mt-0.5">${escapeHtml(prog.role)} • <span class="text-sky-300">${escapeHtml(prog.deadlineSummary)}</span></div>
+              </div>
+
+              <!-- Stage Selector & Remove -->
+              <div class="flex items-center gap-1.5 self-start">
+                <select data-pipe-stage="${prog.id}" class="bg-slate-900 border border-indigo-500/40 rounded-lg px-2.5 py-1 text-xs font-semibold text-indigo-200 focus:outline-none">
+                  ${PIPELINE_STAGES.map(st => `<option value="${st}" ${st === item.stage ? "selected" : ""}>${st}</option>`).join("")}
+                </select>
+                <button type="button" data-pipe-remove="${prog.id}" title="Remove from tracker" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-slate-900">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Reminder Date + Quick Actions -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+              <div class="sm:col-span-5 flex items-center gap-2 bg-slate-900/90 border border-slate-800 rounded-lg px-2.5 py-1.5">
+                <span class="text-[11px] font-mono text-slate-400 shrink-0">Target Date:</span>
+                <input type="date" data-pipe-date="${prog.id}" value="${escapeHtml(item.reminder || "")}" class="bg-transparent text-xs text-slate-200 focus:outline-none w-full" />
+              </div>
+
+              <div class="sm:col-span-7 flex flex-wrap items-center justify-end gap-1.5">
+                ${stageIdx > 0 ? `<button type="button" data-pipe-step="${prog.id}" data-dir="-1" class="px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] text-slate-300">← ${PIPELINE_STAGES[stageIdx - 1]}</button>` : ""}
+                ${stageIdx < PIPELINE_STAGES.length - 1 ? `<button type="button" data-pipe-step="${prog.id}" data-dir="1" class="px-2 py-1 rounded bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 text-[11px] font-semibold text-indigo-200">${PIPELINE_STAGES[stageIdx + 1]} →</button>` : ""}
+                <button type="button" data-pipe-email="${prog.id}" class="px-2.5 py-1 rounded bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-[11px] font-semibold text-sky-300">
+                  Draft Email
+                </button>
+              </div>
+            </div>
+
+            <!-- Personal Notes -->
+            <div>
+              <textarea
+                data-pipe-notes="${prog.id}"
+                rows="2"
+                placeholder="Add personal notes (e.g., PI email sent date, referee status, SoP angle)..."
+                class="w-full bg-slate-900/80 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-500"
+              >${escapeHtml(item.notes || "")}</textarea>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Bind Pipeline Events
+      container.querySelectorAll("[data-pipe-open]").forEach(btn => {
+        btn.addEventListener("click", () => openDetailDrawer(btn.dataset.pipeOpen));
+      });
+      container.querySelectorAll("[data-pipe-stage]").forEach(sel => {
+        sel.addEventListener("change", () => {
+          const entry = appState.pipeline.find(x => x.id === sel.dataset.pipeStage);
+          if (entry) {
+            entry.stage = sel.value;
+            saveState();
+            renderPipeline();
+          }
+        });
+      });
+      container.querySelectorAll("[data-pipe-step]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const entry = appState.pipeline.find(x => x.id === btn.dataset.pipeStep);
+          if (entry) {
+            const nextIdx = PIPELINE_STAGES.indexOf(entry.stage) + Number(btn.dataset.dir);
+            if (nextIdx >= 0 && nextIdx < PIPELINE_STAGES.length) {
+              entry.stage = PIPELINE_STAGES[nextIdx];
+              saveState();
+              renderPipeline();
+            }
+          }
+        });
+      });
+      container.querySelectorAll("[data-pipe-date]").forEach(inp => {
+        inp.addEventListener("change", () => {
+          const entry = appState.pipeline.find(x => x.id === inp.dataset.pipeDate);
+          if (entry) {
+            entry.reminder = inp.value;
+            saveState();
+          }
+        });
+      });
+      container.querySelectorAll("[data-pipe-notes]").forEach(ta => {
+        ta.addEventListener("input", () => {
+          const entry = appState.pipeline.find(x => x.id === ta.dataset.pipeNotes);
+          if (entry) {
+            entry.notes = ta.value;
+            saveState();
+          }
+        });
+      });
+      container.querySelectorAll("[data-pipe-remove]").forEach(btn => {
+        btn.addEventListener("click", () => toggleBookmark(btn.dataset.pipeRemove));
+      });
+      container.querySelectorAll("[data-pipe-email]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          genState.programId = btn.dataset.pipeEmail;
+          syncGeneratorInstitution();
+          switchTab("generator");
+        });
+      });
+    }
+
+    function renderTrackerTab() {
+      renderChecklist();
+      renderPipeline();
+    }
+
+    // =========================================================================
+    // TAB 4: PI COLD EMAIL & SOP PITCH GENERATOR
+    // =========================================================================
+    function initGeneratorSelect() {
+      const sel = document.getElementById("genInstitution");
+      sel.innerHTML = PROGRAMS.map(p => `<option value="${p.id}">${escapeHtml(p.institution)} (${escapeHtml(p.category)})</option>`).join("");
+
+      document.getElementById("genUserName").value = appState.profile.name || "";
+      document.getElementById("genUserCollege").value = appState.profile.college || "";
+      document.getElementById("genUserProject").value = appState.profile.project || "";
+      document.getElementById("genUserSkills").value = appState.profile.skills || "PyTorch, Multi-Agent Evaluation, LLM Red-Teaming, Python";
+
+      syncGeneratorInstitution();
+    }
+
+    function syncGeneratorInstitution() {
+      const sel = document.getElementById("genInstitution");
+      sel.value = genState.programId;
+      const prog = PROGRAMS.find(p => p.id === genState.programId) || PROGRAMS[0];
+      document.getElementById("genTargetPi").value = prog.defaultPi;
+
+      // Auto-select appropriate default template type based on academic vs corporate
+      if (prog.outreachType === "corporate" && genState.templateType === "coldEmail") {
+        genState.templateType = "referral";
+      } else if (prog.outreachType === "academic" && genState.templateType === "referral") {
+        genState.templateType = "coldEmail";
+      }
+      renderGenerator();
+    }
+
+    function renderGenerator() {
+      const prog = PROGRAMS.find(p => p.id === genState.programId) || PROGRAMS[0];
+      const piInput = document.getElementById("genTargetPi").value.trim() || prog.defaultPi;
+      const name = document.getElementById("genUserName").value.trim() || "[Your Name]";
+      const college = document.getElementById("genUserCollege").value.trim() || "[Your Institute, B.Tech CSE 2026]";
+      const project = document.getElementById("genUserProject").value.trim() || "built an open-source multi-agent red-teaming and guardrail evaluation benchmark for tool-using LLMs";
+      const skills = document.getElementById("genUserSkills").value.trim() || "PyTorch, vLLM, Multi-Agent Systems, Adversarial ML";
+
+      // Update Template Tab Styles
+      document.querySelectorAll(".gen-tpl-btn").forEach(btn => {
+        const active = btn.dataset.tpl === genState.templateType;
+        btn.className = active
+          ? "gen-tpl-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/40"
+          : "gen-tpl-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white border border-transparent";
+      });
+
+      // Lab Quick Intel Box
+      document.getElementById("genLabIntel").innerHTML = `
+        <div class="font-bold text-sky-300">${escapeHtml(prog.institution)} — Quick Context</div>
+        <div class="text-slate-300"><strong class="text-slate-400">Role:</strong> ${escapeHtml(prog.role)} (${escapeHtml(prog.stipend)})</div>
+        <div class="text-slate-300"><strong class="text-slate-400">Window:</strong> ${escapeHtml(prog.deadlineSummary)}</div>
+        <div class="text-slate-300"><strong class="text-slate-400">Focus:</strong> ${escapeHtml(prog.facultyProjects)}</div>
+      `;
+
+      const subjectWrap = document.getElementById("genSubjectWrapper");
+      const subjectText = document.getElementById("genSubjectText");
+      const outputArea = document.getElementById("genOutputArea");
+
+      let subject = "";
+      let body = "";
+
+      if (genState.templateType === "coldEmail") {
+        subjectWrap.classList.remove("hidden");
+        subject = `Prospective Pre-Doc / Project Associate-I (Non-GATE) — AI Safety & Multi-Agent Research | ${name}`;
+        body = `Dear ${piInput},
+
+I am ${name}, a final-year B.Tech student (${college}) seeking a 1–2 year full-time Pre-Doctoral / Project Associate-I position in your group at ${prog.institution} (eligible under non-GATE project-funded tracks).
+
+I have closely followed your lab's work on ${prog.facultyProjects.split("—")[1]?.trim() || prog.facultyProjects}. Previously, I ${project}, working extensively with ${skills}.
+
+Specifically, I am eager to contribute to ${prog.shortName}'s ongoing research on formalizing safety guardrails, adversarial robustness, and failure-mode auditing in multi-agent systems—with the goal of driving rigorous experiments toward top-tier venues (${prog.targetVenues}).
+
+I have attached my 2-page research CV and consolidated B.Tech transcripts. My code and evaluation artifacts are linked in the CV. Could we schedule a brief 15-minute chat if you have open project slots?
+
+Best regards,
+${name}
+${college}
+GitHub / Portfolio: [Link]`;
+      } else if (genState.templateType === "referral") {
+        subjectWrap.classList.remove("hidden");
+        subject = `Referral / Team Fit Inquiry: ${prog.role} at ${prog.institution} — ${name}`;
+        body = `Hi ${piInput},
+
+I am ${name} (${college}), applying for the ${prog.role} role at ${prog.institution} (${prog.deadlineSummary}).
+
+My research focuses on AI Safety, Adversarial Robustness, and Multi-Agent Systems. Recently, I ${project} using ${skills}. Your team's work on ${prog.facultyProjects.split("—")[1]?.trim() || prog.facultyProjects} aligns directly with the evaluation and alignment problems I want to tackle over the next 24 months.
+
+I have prepared my consolidated application package (${prog.lorDetail}). If your team is actively reviewing candidates for this cycle, I would be grateful for any guidance on team-fit or an internal referral.
+
+Thank you for your time and consideration!
+
+Best,
+${name}
+${college} | CV & GitHub: [Link]`;
+      } else {
+        subjectWrap.classList.add("hidden");
+        body = `STATEMENT OF PURPOSE — ${prog.institution.toUpperCase()} (${prog.role.toUpperCase()})
+Candidate: ${name} (${college})
+
+1. RESEARCH MOTIVATION & PROBLEM STATEMENT
+As autonomous LLM-based agents increasingly coordinate across shared tools, APIs, and code execution environments, safety failures shift from single-turn hallucinations to emergent multi-agent risks—including cascading tool misuse, covert collusion, and privilege escalation. Over the next two years as a ${prog.role} at ${prog.institution}, I aim to design verifiable guardrails and automated red-teaming benchmarks that bound these multi-agent failure modes prior to deployment.
+
+2. PRIOR RESEARCH & TECHNICAL PREPARATION
+During my B.Tech at ${college}, I focused on bridging empirical ML security with reproducible systems engineering. Most notably, I ${project}. Working with ${skills}, I built end-to-end evaluation harnesses measuring attack success rates, distributional robustness, and latency-safety trade-offs. This experience taught me how to formulate falsifiable hypotheses, isolate confounding variables in stochastic agent rollouts, and maintain clean open-source research codebases.
+
+3. WHY ${prog.institution.toUpperCase()} & PROPOSED RESEARCH DIRECTION
+${prog.institution} offers an unmatched environment for this agenda given its active leadership in ${prog.facultyProjects}. Specifically, I hope to collaborate with ${piInput} on two concrete directions:
+(a) Automated Adversarial Auditing: Developing scalable red-teaming environments that stress-test multi-agent delegation protocols against prompt injection and reward hacking; and
+(b) Interpretable & Provable Defences: Combining runtime execution monitoring with mechanistic or formal constraints so agentic workflows remain auditable under distribution shift.
+
+4. LONG-TERM GOAL
+My immediate objective is to contribute high-impact, reproducible engineering and first-author publications at venues such as ${prog.targetVenues}, preparing me for a PhD in Trustworthy AI and Multi-Agent Systems.`;
+      }
+
+      subjectText.textContent = subject;
+      outputArea.value = body;
+      updateGeneratorWordCount();
+    }
+
+    function updateGeneratorWordCount() {
+      const text = document.getElementById("genOutputArea").value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      const badge = document.getElementById("genWordCount");
+      badge.textContent = `${words} words`;
+      if (genState.templateType === "sop" && words > 500) {
+        badge.className = "text-[11px] font-mono px-2 py-1 rounded bg-rose-500/20 border border-rose-500/40 text-rose-300";
+      } else {
+        badge.className = "text-[11px] font-mono px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-300";
+      }
+    }
+
+    // =========================================================================
+    // EVENT WIRING & INITIALIZATION
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      // Navigation Tabs
+      document.querySelectorAll(".nav-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // Tab 1 Timeline Filters
+      document.getElementById("tlCategory").addEventListener("change", e => {
+        tlFilters.category = e.target.value;
+        renderGantt();
+      });
+      document.getElementById("tlCycle").addEventListener("change", e => {
+        tlFilters.cycle = e.target.value;
+        renderGantt();
+      });
+      document.getElementById("tlLor").addEventListener("change", e => {
+        tlFilters.lor = e.target.value;
+        renderGantt();
+      });
+      document.getElementById("tlSearch").addEventListener("input", e => {
+        tlFilters.search = e.target.value.trim().toLowerCase();
+        renderGantt();
+      });
+      document.getElementById("tlOpenNowBtn").addEventListener("click", () => {
+        tlFilters.openNow = !tlFilters.openNow;
+        renderGantt();
+      });
+      document.getElementById("tlResetBtn").addEventListener("click", () => {
+        tlFilters = { category: "All", cycle: "All", lor: "All", search: "", openNow: false };
+        document.getElementById("tlCategory").value = "All";
+        document.getElementById("tlCycle").value = "All";
+        document.getElementById("tlLor").value = "All";
+        document.getElementById("tlSearch").value = "";
+        renderGantt();
+      });
+
+      // Tab 2 Matrix Controls
+      document.getElementById("mxSearch").addEventListener("input", e => {
+        mxState.search = e.target.value.trim().toLowerCase();
+        renderMatrix();
+      });
+      document.getElementById("mxCategory").addEventListener("change", e => {
+        mxState.category = e.target.value;
+        renderMatrix();
+      });
+      document.getElementById("mxSort").addEventListener("change", e => {
+        mxState.sort = e.target.value;
+        renderMatrix();
+      });
+      document.getElementById("mxViewTableBtn").addEventListener("click", () => {
+        mxState.view = "table";
+        document.getElementById("mxViewTableBtn").className = "px-3 py-1 rounded-md text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30";
+        document.getElementById("mxViewCardsBtn").className = "px-3 py-1 rounded-md text-xs font-semibold text-slate-400 hover:text-white";
+        renderMatrix();
+      });
+      document.getElementById("mxViewCardsBtn").addEventListener("click", () => {
+        mxState.view = "cards";
+        document.getElementById("mxViewCardsBtn").className = "px-3 py-1 rounded-md text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30";
+        document.getElementById("mxViewTableBtn").className = "px-3 py-1 rounded-md text-xs font-semibold text-slate-400 hover:text-white";
+        renderMatrix();
+      });
+
+      // Compare Tray & Modal
+      document.getElementById("clearCompareBtn").addEventListener("click", () => {
+        compareIds = [];
+        updateCompareTray();
+        updateDrawerButtons();
+        if (activeTab === "matrix") renderMatrix();
+      });
+      document.getElementById("openCompareModalBtn").addEventListener("click", openCompareModal);
+      document.getElementById("closeCompareModalBtn").addEventListener("click", () => {
+        document.getElementById("compareModal").classList.add("hidden");
+      });
+      document.getElementById("compareModalBackdrop").addEventListener("click", () => {
+        document.getElementById("compareModal").classList.add("hidden");
+      });
+
+      // Slide-over Drawer Controls
+      document.getElementById("closeDrawerBtn").addEventListener("click", closeDetailDrawer);
+      document.getElementById("drawerBackdrop").addEventListener("click", closeDetailDrawer);
+      document.getElementById("drawerBookmarkBtn").addEventListener("click", () => {
+        if (drawerProgramId) {
+          toggleBookmark(drawerProgramId);
+          renderGantt();
+        }
+      });
+      document.getElementById("drawerCompareBtn").addEventListener("click", () => {
+        if (drawerProgramId) toggleCompareId(drawerProgramId);
+      });
+      document.getElementById("drawerGenerateEmailBtn").addEventListener("click", () => {
+        if (drawerProgramId) {
+          genState.programId = drawerProgramId;
+          closeDetailDrawer();
+          syncGeneratorInstitution();
+          switchTab("generator");
+        }
+      });
+
+      // Tab 3 Tracker & Checklist Controls
+      document.getElementById("resetChecklistBtn").addEventListener("click", () => {
+        appState.checklist = {};
+        saveState();
+        renderChecklist();
+        showToast("Checklist progress reset.");
+      });
+      document.getElementById("trackerAddBtn").addEventListener("click", () => {
+        const val = document.getElementById("trackerAddSelect").value;
+        if (!val) return;
+        toggleBookmark(val);
+        renderGantt();
+      });
+
+      // Tab 4 Generator Controls
+      document.getElementById("genInstitution").addEventListener("change", e => {
+        genState.programId = e.target.value;
+        syncGeneratorInstitution();
+      });
+      ["genTargetPi", "genUserName", "genUserCollege", "genUserProject", "genUserSkills"].forEach(id => {
+        document.getElementById(id).addEventListener("input", () => {
+          appState.profile.name = document.getElementById("genUserName").value;
+          appState.profile.college = document.getElementById("genUserCollege").value;
+          appState.profile.project = document.getElementById("genUserProject").value;
+          appState.profile.skills = document.getElementById("genUserSkills").value;
+          saveState();
+          renderGenerator();
+        });
+      });
+      document.querySelectorAll(".gen-tpl-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          genState.templateType = btn.dataset.tpl;
+          renderGenerator();
+        });
+      });
+      document.getElementById("genOutputArea").addEventListener("input", updateGeneratorWordCount);
+      document.getElementById("genCopyBtn").addEventListener("click", () => {
+        copyTextSafe(document.getElementById("genOutputArea").value, "Template copied to clipboard!");
+      });
+      document.getElementById("genCopySubjectBtn").addEventListener("click", () => {
+        copyTextSafe(document.getElementById("genSubjectText").textContent, "Email subject copied!");
+      });
+
+      // Escape key closes drawer/modal
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          closeDetailDrawer();
+          document.getElementById("compareModal").classList.add("hidden");
+        }
+      });
+
+      // Initial Boot Render
+      updateTelemetry();
+      renderGanttHeader();
+      renderGantt();
+      initGeneratorSelect();
+    });
+  </script>
+</body>
+</html>
